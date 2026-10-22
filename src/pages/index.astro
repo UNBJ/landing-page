@@ -6,7 +6,7 @@ import devotionalGroups from '../data/devotional-groups.json';
 const mostrarGruposDevocionales = false;
 const mostrarCroquis = false;
 
-const diasCalendario = [
+const diasFotos = [
   { slug: 'lunes', nombre: 'Lunes', label: 'LUNES', num: '01' },
   { slug: 'martes', nombre: 'Martes', label: 'MARTES', num: '02' },
   { slug: 'miercoles', nombre: 'Miércoles', label: 'MIÉRCOLES', num: '03' },
@@ -21,10 +21,15 @@ const galleryPhotos = {
   jueves: photosData.jueves.filter(isRealPhoto),
 };
 
-const diasGaleria = diasCalendario.map((dia) => ({
+const diasGaleria = diasFotos.map((dia) => ({
   ...dia,
   fotos: galleryPhotos[dia.slug],
 }));
+
+const diasCalendario = [
+  { slug: 'jueves', nombre: 'Jueves', label: 'JUEVES', num: '01' },
+  { slug: 'viernes', nombre: 'Viernes', label: 'VIERNES', num: '02' },
+] as const;
 
 const conteoActividades = (n: number) =>
   n === 0 ? 'PRÓXIMAMENTE' : n === 1 ? '1 ACTIVIDAD' : `${n} ACTIVIDADES`;
@@ -36,12 +41,10 @@ const calendarioInfo = Object.fromEntries(
   ])
 );
 
-// Fechas reales del congreso (hora de CDMX) para el marcador "EN CURSO"
+// Fechas de las plenarias (hora de Mérida) para el marcador "EN CURSO"
 const congresoFechas = {
-  '2026-07-27': 'lunes',
-  '2026-07-28': 'martes',
-  '2026-07-29': 'miercoles',
-  '2026-07-30': 'jueves',
+  '2026-10-22': 'jueves',
+  '2026-10-23': 'viernes',
 };
 
 const aMinutos = (hhmm: string) => {
@@ -1677,12 +1680,12 @@ const rangoMinutos = (horario: string) => {
         <div class="instagram__inner">
           <div class="instagram__text">
             <span class="instagram__caption">SÍGUENOS</span>
-            <h2 class="instagram__title" id="instagram-title">Mantente al día con CONAJEBA 2026</h2>
+            <h2 class="instagram__title" id="instagram-title">Plenarias UNBJ 2026 en Mérida</h2>
             <p class="instagram__description instagram__description--desktop">
-              Sigue nuestra cuenta oficial de Instagram para conocer las últimas novedades, anuncios y contenido exclusivo del congreso.
+              Sigue a UNBJ en Instagram y descubre los anuncios, novedades y contenido exclusivo de las plenarias UNBJ 2026 en Mérida.
             </p>
             <p class="instagram__description instagram__description--mobile">
-              Sigue nuestra cuenta oficial de Instagram para las últimas novedades y contenido exclusivo.
+              Sigue a UNBJ y descubre las novedades y el contenido exclusivo de las plenarias 2026 en Mérida.
             </p>
           </div>
 
@@ -1695,10 +1698,10 @@ const rangoMinutos = (horario: string) => {
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"></path>
                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
               </svg>
-              <span class="instagram__username">@conajeba2026</span>
+              <span class="instagram__username">@unbjmx</span>
             </div>
 
-            <a class="instagram__cta" href="https://www.instagram.com/conajeba2026/" target="_blank" rel="noopener noreferrer" aria-label="Seguir a CONAJEBA 2026 en Instagram">
+            <a class="instagram__cta" href="https://www.instagram.com/unbjmx/" target="_blank" rel="noopener noreferrer" aria-label="Seguir a UNBJ en Instagram">
               <span>Seguir en Instagram</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M7 17L17 7"></path>
@@ -1715,10 +1718,10 @@ const rangoMinutos = (horario: string) => {
           <header class="cal-encabezado">
             <span class="cal-caption" id="cal-caption">PROGRAMA · DÍA 01</span>
             <h2 class="cal-titulo">Calendario de Actividades</h2>
-            <p class="cal-subtitulo">CONAJEBA 2026 Como el Alba — Satélite, CDMX.</p>
+            <p class="cal-subtitulo">Plenarias UNBJ 2026 — Mérida, Yucatán.</p>
           </header>
 
-          <div class="cal-selector" role="tablist" aria-label="Días del congreso">
+          <div class="cal-selector" role="tablist" aria-label="Días de las plenarias">
             {diasCalendario.map((dia, i) => (
               <button
                 class:list={['cal-dia', { active: i === 0 }]}
@@ -1736,8 +1739,8 @@ const rangoMinutos = (horario: string) => {
 
           <div class="cal-main">
             <div class="cal-meta">
-              <span class="cal-meta__dia" id="cal-meta-dia">LUNES — DÍA 01</span>
-              <span class="cal-meta__conteo" id="cal-meta-conteo">{calendarioInfo.lunes.conteo}</span>
+              <span class="cal-meta__dia" id="cal-meta-dia">JUEVES — DÍA 01</span>
+              <span class="cal-meta__conteo" id="cal-meta-conteo">{calendarioInfo.jueves.conteo}</span>
             </div>
 
             {diasCalendario.map((dia, i) => (
@@ -1777,11 +1780,14 @@ const rangoMinutos = (horario: string) => {
                     );
                   })
                 )}
+                {dia.slug === 'jueves' && (
+                  <p class="cal-nota">Los que gusten para la cena iremos juntos al centro.</p>
+                )}
               </div>
             ))}
           </div>
 
-          <p class="cal-nota">El programa puede ajustarse durante el congreso.</p>
+          <p class="cal-nota">El programa puede ajustarse durante las plenarias.</p>
         </div>
       </section>
 
@@ -2042,10 +2048,10 @@ const rangoMinutos = (horario: string) => {
           });
         });
 
-        // ── Marcador "EN CURSO" (hora de CDMX) ──
-        const ahoraCDMX = () => {
+        // ── Marcador "EN CURSO" (hora de Mérida) ──
+        const ahoraMerida = () => {
           const parts = new Intl.DateTimeFormat('en-CA', {
-            timeZone: 'America/Mexico_City',
+            timeZone: 'America/Merida',
             year: 'numeric', month: '2-digit', day: '2-digit',
             hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
           }).formatToParts(new Date());
@@ -2061,7 +2067,7 @@ const rangoMinutos = (horario: string) => {
             ev.classList.remove('cal-evento--vivo');
           });
 
-          const { fecha, minutos } = ahoraCDMX();
+          const { fecha, minutos } = ahoraMerida();
           const diaHoy = congresoFechas[fecha];
           if (!diaHoy) return;
 
@@ -2074,8 +2080,8 @@ const rangoMinutos = (horario: string) => {
           });
         };
 
-        // Durante el congreso, abrir directamente en el día actual
-        const diaHoy = congresoFechas[ahoraCDMX().fecha];
+        // Durante las plenarias, abrir directamente en el día actual
+        const diaHoy = congresoFechas[ahoraMerida().fecha];
         if (diaHoy) {
           const btnHoy = document.querySelector(`.cal-dia[data-day="${diaHoy}"]`);
           if (btnHoy) btnHoy.click();
