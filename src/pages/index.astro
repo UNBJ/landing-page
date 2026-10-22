@@ -3,6 +3,9 @@ import photosData from '../data/photos.json';
 import scheduleData from '../data/schedule.json';
 import devotionalGroups from '../data/devotional-groups.json';
 
+const mostrarGruposDevocionales = false;
+const mostrarCroquis = false;
+
 const diasCalendario = [
   { slug: 'lunes', nombre: 'Lunes', label: 'LUNES', num: '01' },
   { slug: 'martes', nombre: 'Martes', label: 'MARTES', num: '02' },
@@ -1783,6 +1786,7 @@ const rangoMinutos = (horario: string) => {
       </section>
 
       <!-- ── Sección Grupos Devocionales ── -->
+      {mostrarGruposDevocionales && (
       <section class="devocionales" id="grupos-devocionales" aria-labelledby="devocionales-title">
         <div class="devocionales__inner">
           <header class="devocionales__header">
@@ -1815,7 +1819,9 @@ const rangoMinutos = (horario: string) => {
         </div>
       </section>
 
+      )}
       <!-- ── Sección Croquis ── -->
+      {mostrarCroquis && (<>
       <section class="croquis" id="croquis" aria-labelledby="croquis-title">
         <div class="croquis__inner">
           <div class="croquis__rail">
@@ -1875,6 +1881,7 @@ const rangoMinutos = (horario: string) => {
         </div>
       </div>
 
+      </>)}
       <!-- ── Sección Galería ── -->
       <section class="galeria" id="galeria">
         <div class="galeria__header">
