@@ -15896,6 +15896,159 @@
           ]
         }
       ]
+    },
+    {
+      "type": "frame",
+      "id": "wmVTP",
+      "x": 5358,
+      "y": 0,
+      "name": "Árbol",
+      "width": 300,
+      "height": 420,
+      "layout": "none",
+      "children": [
+        {
+          "type": "ellipse",
+          "id": "Y1K6w",
+          "x": 75,
+          "y": 370,
+          "name": "Sombra",
+          "fill": "#00000018",
+          "width": 150,
+          "height": 24
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 5,
+          "id": "t4ZQx",
+          "x": 132,
+          "y": 210,
+          "name": "Tronco",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "enabled": true,
+            "rotation": 90,
+            "size": {
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "#5D4037",
+                "position": 0
+              },
+              {
+                "color": "#795548",
+                "position": 0.5
+              },
+              {
+                "color": "#6D4C41",
+                "position": 1
+              }
+            ]
+          },
+          "width": 36,
+          "height": 170
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": [
+            14,
+            14,
+            4,
+            4
+          ],
+          "id": "LeeJZ",
+          "x": 118,
+          "y": 345,
+          "name": "Base tronco",
+          "fill": "#5D4037",
+          "width": 64,
+          "height": 35
+        },
+        {
+          "type": "ellipse",
+          "id": "gnhqL",
+          "x": 60,
+          "y": 195,
+          "name": "Rama izq visible",
+          "rotation": 25,
+          "fill": "#6D4C41",
+          "width": 80,
+          "height": 14
+        },
+        {
+          "type": "ellipse",
+          "id": "CNLS4",
+          "x": 160,
+          "y": 185,
+          "name": "Rama der visible",
+          "rotation": -20,
+          "fill": "#5D4037",
+          "width": 70,
+          "height": 12
+        },
+        {
+          "type": "ellipse",
+          "id": "D0Q3B",
+          "x": 30,
+          "y": 55,
+          "name": "Copa trasera",
+          "fill": "#2E7D32",
+          "width": 240,
+          "height": 210
+        },
+        {
+          "type": "ellipse",
+          "id": "csoeL",
+          "x": 45,
+          "y": 35,
+          "name": "Copa principal",
+          "fill": "#388E3C",
+          "width": 210,
+          "height": 205
+        },
+        {
+          "type": "ellipse",
+          "id": "H6dE9",
+          "x": 20,
+          "y": 80,
+          "name": "Copa izquierda",
+          "fill": "#43A047",
+          "width": 140,
+          "height": 130
+        },
+        {
+          "type": "ellipse",
+          "id": "v67YWU",
+          "x": 135,
+          "y": 60,
+          "name": "Copa derecha",
+          "fill": "#4CAF50",
+          "width": 150,
+          "height": 140
+        },
+        {
+          "type": "ellipse",
+          "id": "abcM5",
+          "x": 80,
+          "y": 10,
+          "name": "Copa superior",
+          "fill": "#66BB6A",
+          "width": 140,
+          "height": 120
+        },
+        {
+          "type": "ellipse",
+          "id": "m1wtz",
+          "x": 115,
+          "y": 40,
+          "name": "Destello",
+          "fill": "#81C78450",
+          "width": 90,
+          "height": 75
+        }
+      ]
     }
   ],
   "variables": {
