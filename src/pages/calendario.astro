@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/layout/SiteHeader.astro'
+import SiteFooter from '../components/layout/SiteFooter.astro'
+import Calendar from '../components/calendario/Calendar'
+import { getPortalData } from '../lib/portal-data'
+import { optimized } from '../lib/portal-assets'
+import { filtrarActividades } from '../lib/portal-logic'
+import '../components/calendario/calendar.css'
+
+const { institucion, redes, plataformas, actividades } = await getPortalData()
+const now = new Date()
+const items = await Promise.all(filtrarActividades(actividades, now).map(async a => ({
+  ...a, imagen: a.imagen && await optimized(a.imagen, 986),
+})))
+---
+<BaseLayout title="Calendario de actividades | UNBJ México"
+  description="Consulta fechas, lugares y horarios de las actividades de la UNBJ y sus federaciones.">
+  <SiteHeader slot="header" {institucion} {redes} {plataformas} />
+  <div class="agenda">
+    <div class="container">
+      <nav aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">›</span> Calendario</nav>
+      <Calendar client:load {items} stamp={now.toISOString()} />
+    </div>
+  </div>
+  <SiteFooter slot="footer" {institucion} {redes} />
+</BaseLayout>

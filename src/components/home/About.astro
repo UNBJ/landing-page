@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets'
+import { Icon } from '../ui/Icons'
+import { asset } from '../../lib/portal-assets'
+import type { Institucion } from '../../contracts/portal'
+interface Props { institution: Institucion }
+const { sellos,totalFederaciones:total } = Astro.props.institution
+---
+<section class="container" id="union">
+  <div class="photo">
+    <Image src={await asset('74.jpg')} alt="Jóvenes reunidos en CONAJEBA" widths={[600,1200]} sizes="(max-width:767px) 100vw, 50vw"/>
+    {sellos && <Image class="stamp" data-motion="federaciones" src={await asset(sellos.naranja)} alt="" width={270}/>}
+  </div>
+  <div>
+    <h2>{total && <span data-motion="federaciones">{total}</span>}
+      <span>{total?'federaciones.':'Somos la UNBJ.'} <em class="emphasis">Un solo latir.</em></span>
+    </h2>
+    <p>Somos la Unión Nacional Bautista de Jóvenes. Conoce nuestra misión y encuentra la federación de tu estado.</p>
+    <a class="btn btn--dark" href="/conocenos/">Conoce la UNBJ <Icon name="arrow-right"/></a>
+  </div>
+</section>
+<script>
+  const union = document.querySelector('#union')
+  if (union && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      union.querySelectorAll('[data-motion]').forEach(el => el.classList.add('entered'))
+      observer.disconnect()
+    }, { threshold:0.25 })
+    observer.observe(union)
+  }
+</script>
+<style>
+  section { display:grid; gap:60px; padding-block:50px 60px; align-items:center }
+  .photo { position:relative }
+  img:first-child { width:100%; aspect-ratio:350/243; object-fit:cover; border-radius:12px }
+  .stamp { position:absolute; width:23.43%; right:6%; bottom:-11%; transform:rotate(10deg); background:var(--hueso); border-radius:50% }
+  h2 { display:flex; gap:.35em; align-items:center; font:900 min(8.72vw,34px)/1.1 var(--texto),sans-serif; letter-spacing:-.045em }
+  h2 span:first-child:not(:only-child) { font-size:2.62em; line-height:1; letter-spacing:-.06em }
+  em { display:block; font-size:1.1em; color:var(--naranjaTexto); margin-top:.14em }
+  p { font-size:17px; line-height:1.38; margin:24px 0 32px; max-width:27em }
+  .btn { width:207px }
+  @media(min-width:768px){
+    section { grid-template-columns:48% 1fr; gap:4.78%; padding-block:74px 75px }
+    img:first-child { aspect-ratio:362/322 }
+    .stamp { width:25.4%; right:-4% }
+    h2 { font-size:3.48vw }
+    h2 span:first-child:not(:only-child) { font-size:3.41em }
+    em { font-size:1.2em }
+  }
+  @media(min-width:1200px){
+    section { grid-template-columns:46.56% 1fr; gap:5.94%; padding-block:87px 88px }
+    img:first-child { aspect-ratio:596/451 }
+    .stamp { width:22.65%; right:-8%; bottom:-6% }
+    h2 { font-size:min(3.89vw,56px) }
+    h2 span:first-child:not(:only-child) { font-size:3.28em }
+    p { font-size:21px; margin:40px 0 48px }
+  }
+</style>

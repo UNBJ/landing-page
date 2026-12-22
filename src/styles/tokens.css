@@ -1,0 +1,33 @@
+:root {
+  --hueso: #E9E7E1;
+  --tinta: #1C1C1C;
+  --azul: #2530C1;
+  --terracota: #D85446;
+  --oro: #DA8842;
+  --blanco: #FFFFFF;
+  --niebla: #F7F6F3;
+  --secundario: #575652;
+  --linea: #CAC9C2;
+  --claro: #DDE0F9;
+  --error: #952D25;
+  --exito: #21573C;
+  --azulActivo: #172188;
+  --texto: "DM Sans";
+  --titular: "Bodoni Moda";
+  --enfasis: "Newsreader";
+  --control: 48px;
+  --toque: 44px;
+  --rFoto: 12px;
+  --rAccion: 100px;
+  --paso: 8px;
+  --margenD: 80px;
+  --margenT: 40px;
+  --margenM: 20px;
+  --naranjaTexto: #984709;
+  --naranjaSuave: #FAE5CF;
+  --v2-activo: #783809;
+  --v2-papel: #F9F5EF;
+  --v2-borde: #A59C90;
+  --v2-pausa: 70ms;
+  --v2-entrada: 500ms;
+}

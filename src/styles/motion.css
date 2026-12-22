@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes entrada-foto { from { translate: 0 16px; } }
+  @keyframes entrada-sello { from { rotate: -4deg; } }
+  @keyframes aparecer { from { opacity: 0; } }
+  .js [data-motion="foto"] {
+    animation: entrada-foto var(--v2-entrada) cubic-bezier(.16,1,.3,1)
+      calc(var(--orden, 0) * var(--v2-pausa)) backwards;
+  }
+  @media (width < 768px) {
+    .js [data-motion="foto"] { animation-delay: calc(var(--orden-movil, var(--orden, 0)) * var(--v2-pausa)); }
+  }
+  .js [data-motion="sello"] { animation: entrada-sello 380ms cubic-bezier(.16,1,.3,1) 280ms backwards; }
+  .js [data-motion="federaciones"].entered { animation: aparecer 360ms ease-out; }
+  .js [data-motion="plataforma"].activated { animation: aparecer 220ms ease-out; }
+  .js [data-motion="plataformas"] { transition: background-color 220ms; }
+  .js [data-motion="menu"][open] { animation: aparecer 180ms ease-out; }
+  .js [data-motion="cabecera"]:not(:focus-within) { transition: translate 180ms; }
+  .js [data-motion="cabecera"].hidden:not(:focus-within, [data-open]) { translate: 0 -100%; }
+  .js :where(a, .btn, .action-row) { transition: background-color 150ms, color 150ms, scale 150ms; }
+  .js .btn:active:not(:disabled, [aria-disabled="true"]) { scale: .96; }
+  .js .action-row .arrow { transition: translate 150ms; }
+  .js .action-row:is(:hover, :focus-visible) .arrow { translate: 3px; }
+}

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import SiteHeader from '../layout/SiteHeader.astro'
+import SiteFooter from '../layout/SiteFooter.astro'
+import type { Portal } from '../../contracts/portal'
+import { ordenEditorial } from '../../lib/portal-logic'
+
+interface Props {
+  data: Portal
+  title: string
+  description: string
+  image?: string
+}
+const { data, title, description, image } = Astro.props
+const { institucion, redes } = data
+const plataformas = ordenEditorial(data.plataformas, new Date())
+---
+<BaseLayout title={title + ' · UNBJ México'} {description} {image}>
+  <SiteHeader slot="header" {institucion} {redes} {plataformas}/>
+  <slot/>
+  <div class="signature-only" slot="footer">
+    <SiteFooter {institucion} {redes}/>
+  </div>
+</BaseLayout>
+<style>
+  /* Las vistas interiores terminan directamente con la firma. */
+  .signature-only > :global(.channel) { display:none }
+</style>

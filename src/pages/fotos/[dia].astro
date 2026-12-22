@@ -3,7 +3,7 @@ import photosData from '../../data/photos.json';
 import { GalleryGrid } from '../../components/GalleryGrid';
 
 export function getStaticPaths() {
-  const isRealStaticPhoto = (photo) => photo?.url && !photo.url.includes('images.unsplash.com');
+  const isRealStaticPhoto = (photo: { url: string }) => photo?.url && !photo.url.includes('images.unsplash.com');
   const galleryPhotos = {
     lunes: photosData.lunes.filter(isRealStaticPhoto),
     martes: photosData.martes.filter(isRealStaticPhoto),
@@ -28,7 +28,7 @@ const totalPhotos = photos.length;
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -38,7 +38,7 @@ const totalPhotos = photos.length;
     <title>Destellos del {displayDay} — CONAJEBA 2026 Como el Alba</title>
     <meta name="description" content={`Revive los momentos del día ${displayDay} del congreso CONAJEBA 2026 Como el Alba.`} />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={`https://unbj.cnbm.mx/fotos/${dia}`} />
+    <link rel="canonical" href={`https://unbj.cnbm.mx/fotos/${dia}/`} />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,6 +66,24 @@ const totalPhotos = photos.length;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
+      }
+
+      .skip-link:not(:focus) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .skip-link:focus {
+        position: fixed;
+        inset: 1rem auto auto 1rem;
+        z-index: 1000;
+        background: #fff;
+        color: var(--text-dark);
+        padding: 1rem;
       }
 
       .page-container {
@@ -272,6 +290,7 @@ const totalPhotos = photos.length;
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <div class="page-container">
       {/* Barra de navegación */}
       <nav class="top-nav">
@@ -309,7 +328,7 @@ const totalPhotos = photos.length;
       </header>
 
       {/* Grid de Fotos interactivo en React */}
-      <main class="grid-section">
+      <main class="grid-section" id="contenido" tabindex="-1">
         <GalleryGrid photos={photos} client:load />
       </main>
 

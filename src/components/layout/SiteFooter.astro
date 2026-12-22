@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets'
+import LealtadACristo from '../brand/LealtadACristo.astro'
+import MonogramaLR from '../brand/MonogramaLR.astro'
+import { Icon } from '../ui/Icons'
+import { asset } from '../../lib/portal-assets'
+import { channel,sections,socialIcon } from './navigation'
+import type { Portal } from '../../contracts/portal'
+interface Props extends Pick<Portal,'institucion'|'redes'> {}
+const { institucion,redes } = Astro.props
+---
+<section class="channel">
+  <div class="container">
+    <div><h2 class="section-title">UNBJ en WhatsApp</h2>
+      <p>Recibe fechas, convocatorias y novedades directamente en tu celular.</p>
+    </div>
+    <a class="btn btn--dark" aria-label="Unirme al canal de difusión de WhatsApp" href={channel(redes).enlace}>Unirme al canal <Icon name="whatsapp"/></a>
+  </div>
+</section>
+<footer class="dark" data-surface="dark">
+  <div class="container">
+    <div class="columns">
+      <div class="signature">
+        <div>
+          <a class="wordmark" href="/"><Image src={await asset('logo-unbj-white.png')} width={96} alt=""/>UNBJ</a>
+          <LealtadACristo class="motto"/>
+        </div>
+        <MonogramaLR class="lr"/>
+      </div>
+      <nav id="secciones" aria-label="Secciones">
+        <h2>Secciones</h2>
+        {sections.map(([title,url]) => <a href={url}>{title}</a>)}
+        <a href="/#plataformas">Plataformas</a>
+      </nav>
+      <nav aria-label="Comunidad">
+        <h2>Comunidad</h2>
+        {redes.map(r => <a href={r.enlace}><Icon size={21} name={socialIcon[r.nombre]}/>{r.nombre}</a>)}
+      </nav>
+      {institucion.sellos && <Image class="seal" src={await asset(institucion.sellos.inverso)} width={252} alt=""/>}
+    </div>
+    <div class="copyright">© UNBJ México <span>·</span> {institucion.nombre}
+      <a class="link" href="#inicio">Volver arriba <Icon name="arrow-up"/></a>
+    </div>
+  </div>
+</footer>
+<style>
+  .channel { background:var(--oro) }
+  .channel .container { display:flex; flex-direction:column; align-items:start; gap:28px; padding-block:56px 57px }
+  .channel h2 { font-size:34px }
+  p { font-size:18px; margin-top:14px }
+  .btn { width:203px }
+  .btn :global(svg) { width:23px; height:23px }
+  .columns { display:grid; grid-template-columns:1fr 1fr; padding-block:42px 16px; row-gap:36px }
+  .signature { display:flex; grid-column:1/-1; gap:8%; align-items:end; align-self:start }
+  .wordmark { width:fit-content; margin-bottom:21px }
+  .signature :global(.motto) { width:151px }
+  .signature :global(.lr) { width:92px }
+  .seal { display:none }
+  nav h2 { color:var(--oro); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.55px; margin-bottom:8px }
+  nav a,.link { display:flex; justify-content:start; gap:9px; font-weight:550; text-decoration:none; width:fit-content }
+  .copyright { display:flex; gap:6px; align-items:center; border-top:1px solid #56544E; min-height:69px; font-size:13px }
+  .link { display:none; margin-left:auto }
+  .link :global(svg) { color:var(--oro) }
+  @media(min-width:768px){
+    .channel .container { flex-direction:row; align-items:center; justify-content:space-between; padding-block:36px; min-height:195px }
+    .channel h2 { font-size:40px }
+    p { font-size:17px; max-width:27em }
+    .btn { flex:none }
+    .columns { grid-template-columns:42% 30.5% 1fr; padding-block:40px 22px }
+    .signature { grid-column:auto; gap:3% }
+    .signature :global(.motto) { width:208px }
+    .signature :global(.lr) { width:69px }
+    .wordmark { margin-bottom:48px }
+    .copyright { min-height:79px; font-size:15px }
+    .link { display:flex }
+  }
+  @media(min-width:1200px){
+    .channel .container { min-height:230px }
+    .channel h2 { font-size:56px }
+    p { font-size:21px; max-width:none }
+    .columns { grid-template-columns:45.23% 24.84% 1fr 10% }
+    .signature { gap:7% }
+    .signature :global(.motto) { width:286px }
+    .signature :global(.lr) { width:156px }
+    .seal { display:block; width:126px; align-self:center }
+  }
+</style>

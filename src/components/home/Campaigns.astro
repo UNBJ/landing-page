@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets'
+import type { Campana } from '../../contracts/portal'
+import { campanaActiva,ultimoEpisodio } from '../../lib/portal-logic'
+import { asset } from '../../lib/portal-assets'
+import { Icon } from '../ui/Icons'
+interface Props { items: Campana[], now: Date }
+const { items,now } = Astro.props
+const featured = campanaActiva(items,now)
+const episode = featured && ultimoEpisodio(featured.episodios,now.toLocaleDateString('sv-SE',{timeZone:'America/Mexico_City'}))
+---
+{featured && <section class="dark" data-surface="dark">
+  <div class="container feature">
+    <div>
+      <strong>Campaña vigente</strong>
+      <h2 class="emphasis">{featured.serie}</h2>
+      {episode && <><p>{episode.titulo}</p><a class="btn" href={episode.medio.enlace}>Escuchar el episodio <Icon name="arrow-up-right"/></a></>}
+      <a class="link" href={'/campanas/'+featured.slug+'/'}>Ver campaña <Icon name="arrow-right"/></a>
+    </div>
+    {featured.imagen && <Image src={await asset(featured.imagen)} alt="" width={640}/>}
+  </div>
+</section>}
+<section class="library">
+  <div class="container">
+    <h2 class="section-title">Campañas</h2>
+    <div class="books">
+      {items.map(async item => <article>
+        {item.imagen && <Image src={await asset(item.imagen)} alt="" width={500}/>}
+        <div>
+          <time datetime={item.mes}>{new Date(item.mes+'-01T12:00Z').toLocaleDateString('es-MX',{month:'long',year:'numeric',timeZone:'UTC'})}</time>
+          <h3>{item.serie}</h3>
+          {item.slug === 'eterno-2026' ? <p><span class="brief">Devocionales del Mes de la Juventud.</span><span class="full">{item.descripcion}</span></p> : <p>{item.descripcion}</p>}
+          <div class="formats"><Icon name="spotify"/> Spotify <Icon name="youtube"/> YouTube</div>
+          <a class="link" href={'/campanas/'+item.slug+'/'}>Ver devocionales <Icon name="arrow-right"/></a>
+        </div>
+      </article>)}
+    </div>
+    <a class="btn btn--dark" href="/campanas/">Ver archivo <Icon name="arrow-right"/></a>
+  </div>
+</section>
+<style>
+  .feature { display:flex; justify-content:space-between; align-items:center; gap:24px; padding-block:48px; flex-wrap:wrap-reverse }
+  .feature img { width:min(58vw,338px) }
+  .feature h2 { font-size:clamp(40px,6vw,66px); margin:20px 0 }
+  .feature p { margin-bottom:24px }
+  .feature .link { margin-inline:16px }
+  .library { background:var(--oro); --acento:var(--tinta) }
+  .library .container { display:grid; align-items:center; padding-block:45px 53px; gap:22px }
+  .section-title { font-size:40px }
+  .books { grid-column:1/-1; display:grid }
+  article { display:flex; gap:5.14%; border-top:1px solid #825124; padding-block:22px 10px; min-height:245px; font-size:15px }
+  article img { width:35.14%; align-self:flex-start; border-radius:6px; box-shadow:0 13px 27px #27160B29 }
+  time { display:block; text-transform:uppercase; letter-spacing:1.55px; font-weight:800; font-size:12px }
+  h3 { font-size:23px; font-weight:900; letter-spacing:-.04em; margin:8px 0; line-height:1.1 }
+  .formats,.link { display:flex; gap:5px; align-items:center; font-size:13px; margin-top:16px; flex-wrap:wrap }
+  .formats :global(svg) { width:1.25em }
+  .formats :global(svg:last-child) { margin-left:4px }
+  .link { display:inline-flex; font-weight:750; font-size:16px; margin-top:6px; text-decoration:none; gap:8px }
+  .link:hover { text-decoration:underline }
+  .library .btn { width:172px }
+  .full { display:none }
+  @media(max-width:359px){
+    article { flex-direction:column; gap:18px }
+  }
+  @media(min-width:768px){
+    .full { display:inline }
+    .brief { display:none }
+    .library .container { grid-template-columns:1fr auto; padding-block:55px 59px; gap:33px }
+    .library .btn { grid-area:1/2 }
+    .section-title { font-size:52px }
+    article { padding-block:28px; min-height:291px; gap:3.85%; font-size:18px }
+    article img { width:25%; border-radius:9px }
+    time { font-size:13px }
+    h3 { font-size:34px; margin:14px 0 }
+    .formats { font-size:15px; margin-top:32px }
+    .link { font-size:18px; margin-top:20px }
+  }
+  @media(min-width:1200px){
+    .library .container { padding-block:72px 80px; gap:44px }
+    .section-title { font-size:68px }
+    .books { grid-template-columns:1fr 1fr; gap:4.6875% }
+    article { padding-block:40px 6px; min-height:358px; gap:5.25%; font-size:19px }
+    article img { width:40.98% }
+    h3 { font-size:36px }
+  }
+</style>

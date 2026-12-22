@@ -1,0 +1,36 @@
+.devocionales { background:var(--niebla) }
+.devocionales .panel { display:grid; gap:36px; padding-block:48px; align-items:center }
+.devocionales .panel strong { color:var(--oro); font-size:13px; text-transform:uppercase; letter-spacing:.11em }
+.devocionales .panel h2 { font-size:clamp(29px,3.3vw,46px); line-height:1.12; letter-spacing:-.035em; margin:24px 0; max-width:19ch }
+.devocionales .panel p { font-size:clamp(17px,1.6vw,22px); margin-bottom:32px }
+.devocionales .medio { position:relative; min-width:0; display:grid; align-items:center; margin-bottom:44px; border-radius:15px; background:#801D19 }
+.devocionales .audio { min-height:174px }
+.devocionales .video { aspect-ratio:16/9; width:100%; background:black }
+.devocionales iframe { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:inherit }
+.devocionales .ayuda { position:absolute; top:100%; right:0; background:none; border:0; text-decoration:underline; font-size:14px }
+.devocionales .medio > span { text-align:center }
+.js .devocionales .recuperacion[data-estado="inicial"] { visibility:hidden }
+.devocionales .recuperacion { padding:18px; background:var(--niebla); color:var(--tinta); border-radius:inherit; height:100%; --foco:var(--v2-activo) }
+.devocionales .recuperacion strong { color:inherit; text-transform:none; font-size:19px; letter-spacing:normal }
+.devocionales .recuperacion p { margin:12px 0 16px; font-size:16px }
+.devocionales .lista { padding-block:clamp(44px,5vw,72px) }
+.devocionales .lista h2 { font-size:clamp(35px,5.3vw,54px) }
+.devocionales ol { list-style:none; padding:0; margin:36px 0 0 }
+.devocionales .lista button { margin-top:32px }
+.devocionales .fila { display:grid; grid-template-columns:2em 1fr; align-items:start; gap:14px; padding:18px 12px; text-decoration:none; border-bottom:1px solid var(--linea); font-size:14px }
+.devocionales .fila[aria-current] { background:var(--naranjaSuave); box-shadow:inset 5px 0 var(--v2-activo); border-radius:8px }
+.devocionales .fila b { font-size:1.45em; color:var(--naranjaTexto); text-align:center }
+.devocionales .datos { display:grid; gap:8px }
+.devocionales .datos strong { font-size:1.22em; line-height:1.25 }
+.devocionales .opciones { grid-column:2; display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; font-size:13px; font-weight:700 }
+.devocionales .opciones span { display:flex; align-items:center; gap:6px }
+.devocionales .opciones span:first-child { color:var(--v2-activo) }
+@media(min-width:768px){
+  .devocionales .panel { grid-template-columns:1fr 50.5%; gap:6%; min-height:clamp(430px,38vw,548px) }
+  .devocionales .medio { margin-bottom:0 }
+  .devocionales .fila { grid-template-columns:8% 1fr 22%; align-items:center; padding:22px 16px; min-height:110px; font-size:clamp(15px,1.25vw,18px) }
+  .devocionales .opciones { grid-column:3; flex-direction:column; font-size:1em }
+}
+@media(min-width:1200px){
+  .devocionales .audio { min-height:252px }
+}

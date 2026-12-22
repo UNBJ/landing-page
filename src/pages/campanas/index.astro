@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets'
+import PortalPage from '../../components/campanas/PortalPage.astro'
+import { fechaLocal, mesTexto } from '../../components/campanas/fechas'
+import { Icon } from '../../components/ui/Icons'
+import { asset, optimized } from '../../lib/portal-assets'
+import { getPortalData } from '../../lib/portal-data'
+import { campanaActiva, ultimoEpisodio } from '../../lib/portal-logic'
+
+const data = await getPortalData()
+const now = new Date()
+const activa = campanaActiva(data.campanas, now)
+const hoy = fechaLocal(now)
+const episodio = activa && ultimoEpisodio(activa.episodios, hoy)
+const archivo = [...data.campanas].sort((a,b) => b.mes.localeCompare(a.mes))
+const years = [...new Set(archivo.map(c => c.mes.slice(0,4)))]
+const description = 'Vuelve a escuchar los devocionales de cada campaña en Spotify y YouTube.'
+---
+<PortalPage {data} title="Campañas" {description} image={await optimized('53m.jpg', 800)}>
+  <div class="container hero">
+    <div>
+      <nav aria-label="Migas de pan"><a href="/">Inicio</a> <Icon name="chevron-right" size={16}/> Campañas</nav>
+      <h1 class="section-title">Campañas</h1>
+      <p>{description}</p>
+    </div>
+    <div class="collage">
+      <Image class="photo" src={await asset('53m.jpg')} width={800} alt="" data-motion="foto" loading="eager"/>
+      <Image class="lion" src={await asset('leon-naranja.png')} width={290} alt="" data-motion="sello"/>
+    </div>
+  </div>
+  {activa && <section class="dark" data-fin={activa.vigencia?.fin}>
+    <div class="container feature">
+      <div>
+        <strong>{episodio ? (episodio.fecha === hoy ? 'Devocional del día' : 'Último devocional') : 'Campaña vigente'}
+          {episodio && '　/　' + new Date(episodio.fecha + 'T12:00Z').toLocaleDateString('es-MX',{day:'numeric',month:'short',timeZone:'UTC'})}</strong>
+        <h2 class="emphasis">{activa.serie}</h2>
+        {episodio && <><p>{episodio.titulo}</p><a class="btn btn--light" href={`/campanas/${activa.slug}/#reproductor`}>
+          {episodio.medio.formato === 'Audio' ? 'Escuchar el episodio' : 'Ver el episodio'} <Icon name="arrow-right"/></a></>}
+        <a class="link" href={`/campanas/${activa.slug}/`}>Ver campaña</a>
+      </div>
+      {activa.imagen && <Image src={await asset(activa.imagen)} width={676} alt=""/>}
+    </div>
+  </section>}
+  <div class="library">
+    {years.map(year => <section class="container">
+      <h2 class="section-title">{year}</h2>
+      <div class="books">
+        {archivo.filter(c => c.mes.startsWith(year)).map(async c => <article>
+          {c.imagen && <Image src={await asset(c.imagen)} alt="" width={500}/>}
+          <div>
+            <time datetime={c.mes}>{mesTexto(c.mes)}</time>
+            <h3>{c.serie}</h3>
+            <p>{c.descripcion}</p>
+            <div class="formats"><Icon name="spotify"/> Spotify <Icon name="youtube"/> YouTube</div>
+            <a class="link" href={`/campanas/${c.slug}/`}>Ver devocionales<span class="sr-only"> de {c.serie}</span><Icon name="arrow-right"/></a>
+          </div>
+        </article>)}
+      </div>
+    </section>)}
+  </div>
+</PortalPage>
+<script>
+  const banda = document.querySelector<HTMLElement>('.feature')?.parentElement
+  if (banda?.dataset.fin && Date.now() >= Date.parse(banda.dataset.fin)) banda.hidden = true
+</script>
+<style>
+  .hero { display:grid; gap:clamp(70px,7vw,104px); padding-block:12px 66px }
+  nav { display:flex; align-items:center; gap:8px; font-size:14px }
+  nav a { color:var(--naranjaTexto); font-weight:750; text-decoration:none }
+  h1 { font-size:clamp(2.7rem,2.25rem + 4vw,5.875rem); margin:28px 0 }
+  .hero p { font-size:clamp(18px,2vw,26px); max-width:23em }
+  .collage { width:90%; position:relative; justify-self:center; align-self:center }
+  .photo { width:100%; aspect-ratio:1.52; object-fit:cover; border:8px solid white; transform:rotate(-4deg); box-shadow:0 9px 20px #27160b25 }
+  .lion { position:absolute; right:0; bottom:0; width:24%; transform:rotate(10deg) }
+  .feature { display:flex; flex-direction:column-reverse; gap:36px; padding-block:44px }
+  .feature img { width:min(58vw,338px); align-self:center }
+  strong,time { text-transform:uppercase; letter-spacing:1.55px; font-weight:800; font-size:12px }
+  strong { color:var(--oro) }
+  .feature h2 { font-size:clamp(40px,5.5vw,66px); margin:18px 0 }
+  .feature p { font-size:clamp(21px,2.2vw,31px); margin-bottom:32px }
+  .feature .link { display:flex; width:fit-content }
+  .library { background:var(--oro); --acento:var(--tinta); padding-block:56px }
+  .library section + section { margin-top:56px }
+  .books { display:grid; margin-top:32px }
+  article { display:flex; gap:5.14%; border-top:1px solid #825124; padding-block:24px; font-size:15px }
+  article img { width:35%; align-self:flex-start; border-radius:6px; box-shadow:0 13px 27px #27160B29 }
+  h3 { font-size:23px; font-weight:900; letter-spacing:-.04em; margin:8px 0; line-height:1.1 }
+  .formats,.link { display:flex; gap:5px; align-items:center; font-size:13px; margin-top:16px; flex-wrap:wrap }
+  .formats :global(svg) { width:1.25em }
+  .formats :global(svg:last-child) { margin-left:4px }
+  .link { display:inline-flex; font-weight:750; font-size:16px; margin-top:6px; text-decoration:none; gap:8px }
+  .link:hover,nav a:hover { text-decoration:underline }
+  @media(max-width:359px){
+    article { flex-direction:column; gap:18px }
+  }
+  @media(min-width:768px){
+    .hero { gap:6%; grid-template-columns:1fr 45%; padding-block:24px 80px; min-height:clamp(438px,38vw,548px) }
+    .collage { width:94%; margin-top:52px }
+    .photo { aspect-ratio:1.36 }
+    h1 { margin:clamp(40px,5vw,72px) 0 32px }
+    .feature { flex-direction:row; align-items:center; justify-content:space-between; padding-block:68px }
+    .feature img { width:min(31vw,338px) }
+    .feature .link { display:inline-flex; margin-inline:18px }
+    article { padding-block:28px; gap:3.85%; font-size:18px }
+    article img { width:25%; border-radius:9px }
+    time { font-size:13px }
+    h3 { font-size:34px; margin:14px 0 }
+    .formats { font-size:15px; margin-top:32px }
+    .link { font-size:18px; margin-top:20px }
+  }
+  @media(min-width:1200px){
+    .photo { aspect-ratio:1.52 }
+    .collage { margin-top:72px }
+    .library { padding-block:72px 80px }
+    .books { grid-template-columns:1fr 1fr; column-gap:4.6875%; margin-top:44px }
+    article { padding-block:40px 12px; gap:5.25%; font-size:19px }
+    article img { width:40.98% }
+    h3 { font-size:36px }
+  }
+</style>

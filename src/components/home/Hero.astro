@@ -1,0 +1,67 @@
+---
+import { Icon } from '../ui/Icons'
+import { Image } from 'astro:assets'
+import type { Institucion } from '../../contracts/portal'
+import { asset } from '../../lib/portal-assets'
+import UnLatirLogo from '../brand/UnLatirLogo.astro'
+interface Props { institution: Institucion }
+const { nombre, cita, referencia } = Astro.props.institution
+const pictures = ['45.jpg','279m.jpg','34m.jpg','186.jpg','corazon.png','leon-naranja.png']
+---
+<section class="hero">
+  <div class="container">
+    <p>{nombre}</p>
+    <h1><UnLatirLogo /></h1>
+    <blockquote>“{cita.split(/(?<=Padre,|mundo) /).map((part,i) => <>{i > 0 && <> <br/></>}{part}</>)}”</blockquote>
+    <cite>{referencia}</cite>
+    <a class="btn" href="#actividades">Ver actividades <Icon name="arrow-down"/></a>
+  </div>
+  <div class="collage" aria-hidden="true">
+    {pictures.map(async (file,i) => <Image src={await asset(file)} alt="" width={i<4 ? 720 : 240}
+      loading="eager" data-motion={i<4 ? 'foto' : 'sello'} style={{'--orden':i}} />)}
+  </div>
+</section>
+<style>
+  .hero { position:relative; text-align:center; padding-top:27px }
+  p,cite { font:800 12px/1.24 var(--texto),sans-serif; letter-spacing:1.12px; text-transform:uppercase }
+  h1 { max-width:314.3px; margin:19px auto 27px }
+  h1 :global(svg) { width:100% }
+  blockquote { font:italic 400 21px/1.17 var(--enfasis),Georgia,serif; letter-spacing:-.32px; max-width:344px; margin:auto; text-wrap:pretty }
+  @media(width < 375px),(width >= 1200px){ br { display:none } }
+  cite { display:block; font-weight:850; color:var(--naranjaTexto); letter-spacing:2px; margin:14px auto 22px }
+  .btn { width:206px }
+  .collage { container-type:inline-size; pointer-events:none; overflow:clip; position:relative; margin:auto; max-width:540px; aspect-ratio:390/271 }
+  img { position:absolute; transform-origin:0 0; object-fit:cover; height:var(--h); width:var(--w); left:var(--x); top:var(--y); transform:rotate(var(--r)) }
+  [data-motion=foto] { outline:var(--border,5px) solid white; box-shadow:0 9px 24px #301A0F23,0 2px 4px #2715091A }
+  img:nth-child(1) { --x:-5.64%; --y:19.19%; --w:42.56%; --h:70.11%; --r:-9deg }
+  img:nth-child(2) { --x:57.44%; --y:12.55%; --w:43.59%; --h:70.85%; --r:8deg }
+  img:nth-child(3) { display:none; --r:8deg }
+  img:nth-child(4) { --x:27.69%; --y:39.48%; --w:41.03%; --h:43.91%; --r:2deg; --orden-movil:2 }
+  img:nth-child(5) { --x:68.46%; --y:58.3%; --w:13.85%; --h:26.2%; --r:13deg }
+  img:nth-child(6) { --x:26.15%; --y:16.6%; --w:14.1%; --h:26.94%; --r:-10deg }
+  @media(min-width:768px){
+    .hero { padding:69px 0 55px }
+    p { font-size:14px; letter-spacing:2.5px }
+    h1 { max-width:min(51vw,500px); margin:28px auto 30px }
+    blockquote { font-size:22px; max-width:min(45vw,373px) }
+    cite { font-size:13px; margin:17px auto 27px }
+    .collage { position:absolute; inset:0; aspect-ratio:auto; max-width:1600px; --border:8px }
+    img:nth-child(1) { --x:-6.12%; --y:11.53%; --w:24.1%; --h:42.17% }
+    img:nth-child(2) { --x:82.97%; --y:12.36%; --w:24.82%; --h:38.06% }
+    img:nth-child(3) { display:block; --x:1.08%; --y:51.89%; --w:23.38%; --h:27.18%; --border:5px }
+    img:nth-child(4) { --x:73.5%; --y:59.97%; --w:24.82%; --h:27.84%; --r:-10deg }
+    img:nth-child(5) { --x:17.27%; --y:38.39%; --w:8.27%; --h:14.83% }
+    img:nth-child(6) { --x:71.58%; --y:70%; --w:8.63%; --h:15.32%; --r:-12deg }
+  }
+  @media(min-width:1200px){
+    .hero { padding:48px 0 69px }
+    h1 { max-width:min(40vw,576.3px); margin-bottom:34px }
+    blockquote { font-size:clamp(23px,1.875vw,27px); max-width:min(38.4vw,553px) }
+    img:nth-child(1) { --x:-1.11%; --y:8.53%; --w:21.6%; --h:55.24% }
+    img:nth-child(2) { --x:79.93%; --y:3.29%; --w:22.29%; --h:51.2% }
+    img:nth-child(3) { --x:5.76%; --y:52.25%; --w:21.94%; --h:31.44%; --border:8px }
+    img:nth-child(4) { --x:72.99%; --y:57.34%; --w:22.36%; --h:34.28% }
+    img:nth-child(5) { --x:20.28%; --y:13.32%; --w:7.85%; --h:21.71%; --r:14deg }
+    img:nth-child(6) { --x:71.6%; --y:65.57%; --w:7.78%; --h:21.86%; --r:-11deg }
+  }
+</style>

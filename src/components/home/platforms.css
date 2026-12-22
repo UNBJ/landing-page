@@ -1,0 +1,55 @@
+#plataformas {
+  background:var(--v2-papel);
+  --highlight:var(--v2-activo);
+  --rule:var(--v2-borde);
+  --body:var(--secundario);
+}
+#plataformas[data-active=galeria] { background:var(--naranjaSuave) }
+#plataformas[data-surface=dark] {
+  --highlight:var(--oro);
+  --rule:#70695F;
+  --body:var(--hueso);
+  --foco:white;
+  color:var(--hueso);
+  background:var(--tinta)
+}
+#plataformas .container { padding-block:48px 74px }
+#plataformas h2 { font-size:35px; margin-bottom:29px }
+.accordion { position:relative; border-bottom:1px solid var(--rule) }
+.platform { border-top:1px solid var(--rule) }
+.platform button { width:100%; background:none; border:none; padding:0; justify-content:space-between; min-height:55px; font:600 21px/1.2 var(--texto),sans-serif; letter-spacing:-.03em }
+.platform button:is([data-selected=true],:hover) { font-weight:800; color:var(--highlight) }
+.js .platform:has([data-selected=false]) [role=region] { display:none }
+.platform p { color:var(--body); margin:0 0 22px; max-width:24em }
+.platform .btn { min-width:200px }
+.devices { position:relative; margin:20px 0 26px; width:100%; aspect-ratio:350/231; --frame:18px }
+.devices img { width:100% }
+.web,.devices .phone { box-shadow:0 13px 27px #27160B29 }
+.web { width:85.71%; border-radius:8px; overflow:hidden; background:white; position:relative; padding-top:var(--frame); outline:1px solid #0000001f }
+.web:before { content:""; position:absolute; background:#918B82; width:calc(var(--frame)*.25); aspect-ratio:1; top:calc(var(--frame)*.375); left:3%; border-radius:50%; box-shadow:calc(var(--frame)*.42) 0 #918B82,calc(var(--frame)*.84) 0 #918B82 }
+.devices .phone { position:absolute; width:26.57%; bottom:0; right:0; border-radius:13px; padding:3px; background:var(--tinta); outline:1px solid #ffffff88 }
+html:not(.js) .platform button { cursor:default }
+html:not(.js) .platform button svg { display:none }
+@media(min-width:768px){
+  #plataformas .container { padding-block:60px 62px }
+  #plataformas h2 { font-size:50px; margin-bottom:60px }
+  .js .accordion { width:35.81%; min-height:358px }
+  .platform button { min-height:67px; font-size:23px }
+  .platform [role=region] { padding-bottom:24px }
+  .js .devices { position:absolute; margin:0; top:5%; left:112.59%; width:166.66%; aspect-ratio:450/310 }
+  .web { width:88.67% }
+  .devices .phone { width:25.33% }
+  html:not(.js) .devices { max-width:450px }
+}
+@media(min-width:1200px){
+  #plataformas .container { padding-block:76px 84px }
+  #plataformas h2 { font-size:65px; margin-bottom:72px }
+  .js .accordion { width:33.67%; min-height:464px; border-bottom:none }
+  .platform button { font-size:32px; min-height:86px }
+  .platform p { font-size:20px; margin-bottom:32px }
+  .platform [role=region] { padding-bottom:32px }
+  .js .devices { top:-10%; left:113.69%; width:183.29%; aspect-ratio:790/480; --frame:30px }
+  .web { width:89%; border-radius:13px }
+  .devices .phone { width:21.39%; border-radius:19px; padding:5px }
+  .platform:last-child { border-bottom:1px solid var(--rule) }
+}

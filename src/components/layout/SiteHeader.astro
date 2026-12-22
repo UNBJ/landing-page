@@ -1,0 +1,26 @@
+---
+import type { Portal } from '../../contracts/portal'
+import { optimized } from '../../lib/portal-assets'
+import SiteHeaderNav from './SiteHeaderNav'
+import './header.css'
+
+interface Props extends Pick<Portal, 'institucion' | 'redes' | 'plataformas'> {}
+const { institucion, redes, plataformas } = Astro.props
+---
+<div id="inicio"></div>
+<header class="site-header" data-motion="cabecera">
+  <SiteHeaderNav client:load redes={redes} plataformas={plataformas} path={Astro.url.pathname}
+    logo={await optimized('logo-unbj.png', 96)}
+    sello={institucion.sellos && await optimized(institucion.sellos.tinta, 210)}
+    leon={await optimized('leon-naranja.png', 210)} />
+</header>
+<script>
+  const header = document.querySelector('header[data-motion="cabecera"]')!
+  let last = scrollY
+  window.addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY)
+    if (y === last) return
+    header.classList.toggle('hidden', y > header.clientHeight && y > last)
+    last = y
+  }, { passive: true })
+</script>

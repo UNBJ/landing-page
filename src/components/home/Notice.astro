@@ -1,0 +1,58 @@
+---
+import { Icon } from '../ui/Icons'
+import type { Convocatoria } from '../../contracts/portal'
+interface Props { notice: Convocatoria }
+const { accion,enlace,vigencia } = Astro.props.notice
+---
+<aside data-start={vigencia.inicio} data-end={vigencia.fin}>
+  <div class="container">
+    <Icon name="calendar" size={31}/>
+    <div><strong>CONAJEBA 2027</strong><span>26 al 30 de julio <b>/</b> Torreón, Coahuila</span></div>
+    <p>Registro abierto</p>
+    <a class="btn btn--dark" href={enlace}>{accion} <Icon name="arrow-up-right"/></a>
+  </div>
+</aside>
+<script>
+  import { vigente } from '../../lib/portal-logic'
+  const aviso = document.querySelector<HTMLElement>('aside[data-end]')
+  if (aviso) {
+    const periodo = { inicio: aviso.dataset.start!, fin: aviso.dataset.end! }
+    function check() {
+      if (vigente(periodo,new Date())) return
+      aviso?.remove()
+      const link = document.querySelector<HTMLAnchorElement>('#congreso a')
+      if (link) {
+        link.href = 'https://conajeba2027.com/'
+        link.querySelector('span')!.textContent = 'Ver CONAJEBA'
+      }
+    }
+    check()
+    window.addEventListener('pageshow',check)
+    document.addEventListener('visibilitychange',check)
+  }
+</script>
+<style>
+  aside { background:var(--oro) }
+  .container,.container div { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+  .container { min-height:130px; padding-block:20px; justify-content:space-between }
+  .container div { flex-direction:column; align-items:flex-start; gap:4px; font-size:15px }
+  strong { font-size:18px; font-weight:900 }
+  span { max-width:150px }
+  .container > :global(svg),p,b { display:none }
+  .btn { width:163px; padding-inline:12px; gap:8px }
+  @media(min-width:768px){
+    .container { min-height:100px; justify-content:flex-start }
+    .container div { flex-direction:row; align-items:center; gap:clamp(12px,3vw,80px) }
+    .container > :global(svg),b { display:inline }
+    span { max-width:none }
+    strong { font-size:20px }
+    .btn { margin-left:auto; width:187px }
+  }
+  @media(min-width:1200px){
+    .container div { font-size:19px; gap:5vw }
+    strong { font-size:25px }
+    b { margin:0 10px }
+    p { display:block; margin-left:auto }
+    .btn { margin-left:6vw }
+  }
+</style>

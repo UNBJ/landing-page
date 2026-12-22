@@ -1,0 +1,64 @@
+.directorio {
+  .instruccion { margin:16px 0 clamp(28px,4vw,58px); font-size:clamp(17px,2vw,22px) }
+  .explorador { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; align-items:start }
+  .vista { text-align:center }
+  .cambiar { gap:8px; border:none; background:none; font-weight:750; color:var(--naranjaTexto) }
+  .cambiar:hover { text-decoration:underline }
+  .geografia { position:relative; display:grid; place-items:center; aspect-ratio:5/3; margin-bottom:12px }
+  .geografia [role=alert] { padding:20px; border-radius:14px; background:var(--niebla) }
+  .geografia p { margin-block:10px }
+  .mexico { width:100%; height:100%; position:absolute }
+  .mexico [role=button] { cursor:pointer }
+  .mexico [aria-pressed=false]:hover { fill:var(--naranjaSuave) }
+  .mexico [role=button]:focus-visible { outline-offset:2px; outline-width:6px }
+  .marca {
+    position:absolute; pointer-events:none; transform:translate(-50%,-50%);
+    width:12px; height:12px; border:2px solid white; border-radius:50%; background:var(--tinta)
+  }
+  .marca span {
+    position:absolute; display:flex; align-items:center; gap:6px; padding:6px 12px;
+    min-height:34px; color:white; background:var(--tinta); border-radius:8px;
+    white-space:nowrap; font-size:clamp(12px,3.3vw,15px); font-weight:750
+  }
+  .controles { display:grid; gap:14px; grid-template-columns:minmax(0,1fr) }
+  label { display:block; position:relative }
+  label svg { position:absolute; top:50%; translate:0 -50%; pointer-events:none }
+  label:first-child svg { left:15px }
+  label:nth-child(2) svg { right:15px }
+  input { padding-left:46px; font-weight:500 }
+  input::placeholder { color:var(--secundario); opacity:1 }
+  select { appearance:none; padding-right:40px }
+  .cantidad { margin-top:6px; font-weight:700 }
+  .ficha,.aviso { background:var(--niebla); border-radius:14px; padding:clamp(20px,3vw,28px) }
+  .aviso .btn,.ficha + .ficha { margin-top:16px }
+  .identidad,.nombre { display:flex; align-items:center; gap:14px }
+  .identidad img,.identidad span {
+    flex:none; display:grid; place-items:center; object-fit:contain; height:54px;
+    width:54px; border-radius:50%; background:var(--oro); font-weight:900; font-size:20px
+  }
+  .identidad strong { font-size:24px; font-weight:900 }
+  .identidad p { color:var(--secundario) }
+  .nombre { margin-top:20px; border-top:1px solid var(--linea); padding-top:18px; flex-wrap:wrap }
+  .nombre h3 { font-size:20px; line-height:1.25; flex:1 1 170px }
+  .nombre div { display:flex; flex-wrap:wrap }
+  &.listado .explorador { max-width:750px; margin:auto }
+  &.listado .vista { grid-row:2 }
+  details { border-top:1px solid var(--v2-borde) }
+  details:last-child { border-bottom:1px solid var(--v2-borde) }
+  details[open] { padding-bottom:20px }
+  summary { list-style:none; display:flex; align-items:center; justify-content:space-between; padding:18px 4px; font-size:22px; font-weight:800 }
+  summary::-webkit-details-marker { display:none }
+  summary svg { flex:none }
+  details[open] summary svg:last-child,details:not([open]) summary svg:first-of-type { display:none }
+  @media(min-width:768px) {
+    &:not(.listado) .explorador { grid-template-columns:minmax(0,1fr) minmax(320px,46.3%); column-gap:3.2% }
+    &:not(.listado) .vista { grid-row:1/4 }
+    &.listado .explorador { grid-template-columns:minmax(0,1fr) auto; max-width:620px }
+    &.listado .vista { grid-area:1/2 }
+    &.listado .resultados { grid-column:1/-1 }
+  }
+  @media(min-width:1200px) {
+    &:not(.listado) .explorador { grid-template-columns:minmax(0,1fr) 34.53%; column-gap:8.2% }
+    &.listado .explorador { max-width:750px }
+  }
+}

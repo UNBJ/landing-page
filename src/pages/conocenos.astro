@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/layout/SiteHeader.astro'
+import SiteFooter from '../components/layout/SiteFooter.astro'
+import Directorio from '../components/conocenos/Directorio'
+import { getPortalData, isDemoMode } from '../lib/portal-data'
+import { ordenEditorial } from '../lib/portal-logic'
+import { asset, screenshots } from '../lib/portal-assets'
+import mapa from '../assets/portal/entidades-naranja.svg?url'
+
+const data = await getPortalData()
+const { institucion, redes } = data
+const plataformas = await screenshots(ordenEditorial(data.plataformas, new Date()))
+const federaciones = await Promise.all(data.federaciones.map(async f => ({
+  ...f, logo: f.logo && (await asset(f.logo)).src,
+})))
+---
+<BaseLayout title="Conócenos · UNBJ México"
+  description="Conoce a la Unión Nacional Bautista de Jóvenes y busca las federaciones de tu estado en México.">
+  <SiteHeader slot="header" {institucion} {redes} {plataformas}/>
+  <section class="container intro">
+    <nav aria-label="Migas de pan"><a href="/">Inicio</a> / <span aria-current="page">Conócenos</span></nav>
+    <div class="lead">
+      <h1 class="section-title">Somos la UNBJ</h1>
+      <p>{institucion.presentacion ?? 'Somos la Unión Nacional Bautista de Jóvenes de México. Aquí puedes conocer a la UNBJ y buscar la federación de tu estado.'}</p>
+    </div>
+    <div class="photo">
+      <Image class="group" src={await asset('281.jpg')} alt="Jóvenes de la UNBJ reunidos"
+        widths={[640,960,1280,1920]} sizes="(min-width:1440px) 1280px, 91vw" priority data-motion="foto"/>
+      <Image class="lion" src={await asset('leon-naranja.png')} width={360} alt="" data-motion="sello"/>
+    </div>
+  </section>
+  <div class="dark">
+    <div class="container purpose">
+      <section>
+        <h2 class="emphasis">Misión</h2>
+        <p>{institucion.mision ?? 'La UNBJ publicará aquí su misión cuando esté confirmada.'}</p>
+      </section>
+      <section>
+        <h2 class="emphasis">Visión</h2>
+        <p>{institucion.vision ?? 'La UNBJ publicará aquí su visión cuando esté confirmada.'}</p>
+      </section>
+    </div>
+  </div>
+  <figure>
+    <blockquote class="container emphasis">“{institucion.cita}”</blockquote>
+    <figcaption>{institucion.referencia}</figcaption>
+  </figure>
+  <section id="federaciones" class="container" aria-labelledby="titulo-directorio">
+    <h2 id="titulo-directorio" class="section-title"><span>Encuentra</span><span>Busca</span> tu federación</h2>
+    <Directorio client:load {mapa} {federaciones} inicial={isDemoMode() ? federaciones[0]?.entidades[0] : ''}/>
+  </section>
+  <SiteFooter slot="footer" {institucion} {redes}/>
+</BaseLayout>
+<style>
+  nav { display:flex; gap:10px; align-items:center; font-size:14px; color:var(--secundario) }
+  nav a { text-decoration:none }
+  nav span { color:var(--tinta); font-weight:700 }
+  .intro { padding-block:12px clamp(56px,6vw,88px) }
+  .lead { display:grid; gap:20px; margin-block:24px 32px }
+  h1.section-title { font-size:clamp(36px,11.8vw,72px) }
+  p { font-size:clamp(18px,1.7vw,24px); line-height:1.45 }
+  .photo { position:relative }
+  .group { width:100%; height:clamp(290px,85vw,420px); object-fit:cover; border-radius:var(--rFoto) }
+  .lion { position:absolute; right:3%; bottom:-8%; width:clamp(90px,25vw,130px); transform:rotate(10deg) }
+  .purpose { display:grid; gap:40px; padding-block:clamp(52px,7vw,100px) }
+  .purpose h2 { color:var(--oro); font-size:clamp(55px,7.2vw,78px); line-height:1; margin-bottom:16px }
+  figure { background:var(--niebla); text-align:center; padding-block:clamp(44px,5vw,72px) }
+  blockquote { font-size:clamp(25px,3.72vw,39px); line-height:1.2; color:var(--naranjaTexto); max-width:24em; text-wrap:balance }
+  figcaption { margin-top:16px; font-weight:750 }
+  #federaciones { padding-block:clamp(56px,7vw,100px) }
+  #titulo-directorio { font-size:clamp(28px,9vw,48px) }
+  #titulo-directorio span:first-child { display:none }
+  @media(min-width:768px){
+    .lead { margin-block:36px 40px }
+    .lead p { width:68%; justify-self:end; font-size:clamp(20px,1.8vw,25px) }
+    .group { height:auto; aspect-ratio:754/304 }
+    .lion { width:16% }
+    .purpose { grid-template-columns:1fr 1fr; gap:8% }
+    #titulo-directorio { font-size:clamp(48px,4.6vw,65px) }
+    #titulo-directorio span:first-child { display:inline }
+    #titulo-directorio span:last-child { display:none }
+  }
+  @media(min-width:1200px){
+    .lead { grid-template-columns:1.1fr 1fr; align-items:center; margin-block:46px 54px }
+    .lead p { width:auto }
+    h1.section-title { font-size:clamp(72px,5.84vw,84px) }
+    .group { aspect-ratio:1280/486 }
+  }
+</style>

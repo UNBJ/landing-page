@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets'
+import PortalPage from '../components/campanas/PortalPage.astro'
+import { Icon } from '../components/ui/Icons'
+import { asset } from '../lib/portal-assets'
+import { getPortalData } from '../lib/portal-data'
+---
+<PortalPage data={await getPortalData()} title="Página no encontrada"
+  description="No encontramos esta página. Vuelve al inicio de la UNBJ o consulta el calendario de actividades.">
+  <div class="container error">
+    <Image src={await asset('corazon.png')} width={280} alt="" data-motion="sello"/>
+    <strong>Error 404</strong>
+    <h1 class="section-title">No encontramos esta página</h1>
+    <a class="btn" href="/">Volver al inicio <Icon name="arrow-right"/></a>
+    <a class="link" href="/calendario/"><Icon name="calendar"/> Consultar calendario</a>
+  </div>
+</PortalPage>
+<style>
+  .error { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:582px; padding-block:42px; color:var(--naranjaTexto) }
+  img { width:116px; height:148px; object-fit:contain; transform:rotate(11deg) }
+  strong { margin-block:36px 30px; font-size:15px }
+  h1 { font-size:clamp(2.1rem,1.75rem + 2.3vw,3.875rem); color:var(--tinta); text-wrap:balance; margin-bottom:42px }
+  .btn { min-width:196px }
+  .link { gap:9px; text-decoration:none; font-weight:750; margin-top:14px }
+  .link:hover { text-decoration:underline }
+  @media(min-width:768px){
+    .error { min-height:631px }
+    h1 { margin-bottom:60px }
+  }
+</style>
