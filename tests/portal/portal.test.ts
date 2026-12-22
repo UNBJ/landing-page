@@ -9,7 +9,7 @@ import {
 } from '../../src/lib/portal-logic.ts'
 
 const ahora = new Date('2027-07-01T00:00:00Z')
-const [curso, encuentro, congreso] = demo.actividades
+const [curso, regional, congreso] = demo.actividades
 
 test('producción excluye fixtures, enlaces provisionales y sellos', () => {
   assert.doesNotMatch(JSON.stringify(prod), /staging|2027-07-(10|17)|fed[.-]|:43\b|Saltillo|facebook\.com\/share/)
@@ -26,8 +26,8 @@ test('vigencia incluye inicio y excluye fin', () => {
 })
 
 test('ordena sin mutar y acepta eventos en curso hasta el fin exclusivo', () => {
-  const lista = [congreso, encuentro, curso, { ...curso, visible: false }, { ...curso, vigencia: congreso }]
-  assert.deepEqual(proximasActividades(lista, ahora), [curso, encuentro, congreso])
+  const lista = [congreso, regional, curso, { ...curso, visible: false }, { ...curso, vigencia: congreso }]
+  assert.deepEqual(proximasActividades(lista, ahora), [curso, regional, congreso])
   assert.equal(lista[0], congreso)
   assert.deepEqual(proximasActividades(lista, new Date('2027-07-30T21:00Z')), [congreso])
   assert.deepEqual(proximasActividades(lista, new Date(congreso.fin)), [])
@@ -37,7 +37,7 @@ test('ordena sin mutar y acepta eventos en curso hasta el fin exclusivo', () => 
 test('combina categoría y modalidad y cuenta una sola vez los eventos de varios días', () => {
   assert.deepEqual(filtrarActividades(demo.actividades, ahora, {
     categorias: ['Federaciones'], modalidad: 'Presencial',
-  }), [encuentro])
+  }), [regional])
   assert.deepEqual(filtrarActividades(demo.actividades, ahora, {
     periodo: { inicio: '2027-07-27T06:00Z', fin: '2027-07-28T06:00Z' },
   }), [congreso])

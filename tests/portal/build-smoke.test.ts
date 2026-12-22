@@ -87,7 +87,7 @@ compilado('la portada v2 de producción conserva el contenido sin JavaScript', (
 
   const completo = html.toLowerCase()
   for (const fuga of [
-    'campus-unbj-staging.vercel.app', 'Taller de liderazgo juvenil', 'Encuentro de jóvenes',
+    'campus-unbj-staging.vercel.app', 'Taller de liderazgo juvenil', 'Congreso de jóvenes',
     'Saltillo', 'FJBNC', '43 federaciones', 'fed-naranja', 'fed-tinta', 'fed.png', 'unbj-page-assets',
   ]) {
     verificar(!completo.includes(fuga.toLowerCase()), `Dato provisional en dist/index.html: ${fuga}`)

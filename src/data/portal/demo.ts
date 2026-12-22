@@ -28,7 +28,7 @@ export const demo = Portal.parse({
     modalidad: 'En línea', ubicacion: 'En línea', categoria: 'Capacitación', imagen: '53.jpg',
     visible: true, destino: { tipo: 'curso', enlace: campus },
   }, {
-    id: 'saltillo', titulo: 'Encuentro de jóvenes', zona: 'America/Monterrey',
+    id: 'saltillo', titulo: 'Congreso de jóvenes', zona: 'America/Monterrey',
     inicio: '2027-07-17T10:00:00-06:00', fin: '2027-07-17T14:00:00-06:00', diaCompleto: false,
     modalidad: 'Presencial', ubicacion: 'Saltillo, Coahuila', categoria: 'Federaciones',
     imagen: '78.jpg', visible: true, destino: { tipo: 'ficha' },

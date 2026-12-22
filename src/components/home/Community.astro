@@ -11,7 +11,7 @@ const { redes,publicaciones } = Astro.props
   <span id="instagram"></span>
   <div class="container">
     <h2 class="section-title">Nos vemos en redes</h2>
-    <p>Síguenos para escuchar los devocionales y enterarte del próximo encuentro.</p>
+    <p>Síguenos para escuchar los devocionales y enterarte del próximo congreso.</p>
   </div>
   {publicaciones.length>0 && <div class="album">
     {publicaciones.map(async item => <picture data-order={item.orden} data-mobile={item.ordenMovil}>

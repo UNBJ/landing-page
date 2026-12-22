@@ -32,7 +32,7 @@ export const prod = Portal.parse({
     accion: 'Ver galería', enlace: 'https://galeria.unbj.app/',
   }, {
     id: 'conajeba', nombre: 'CONAJEBA 2027', orden: 3, imagen: 'web2.jpg', movil: 'v2/movil2.jpg', alt: '',
-    descripcion: 'Conoce más sobre el encuentro en Torreón, Coahuila.',
+    descripcion: 'Conoce más sobre el congreso en Torreón, Coahuila.',
     accion: 'Ver CONAJEBA', enlace: 'https://conajeba2027.com/',
   }],
   redes: [
