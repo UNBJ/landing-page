@@ -1,0 +1,35 @@
+# Override de roles para unbj-page
+# Reemplaza Claude/Pencil por Codex/Pencil en este proyecto.
+
+disabled: [claude]
+roles:
+  orchestrator:
+    agent: agy
+    model: gemini-4-neon
+    mode: interactive
+    effort: low
+    fallback: [codex]
+  planner:
+    agent: codex
+    model: default
+    effort: high
+    fallback: [agy-neon]
+  designer:
+    agent: codex-pencil
+    model: default
+    effort: high
+    fallback: [pencil-manual]
+  implementer_heavy:
+    agent: codex
+    model: default
+    effort: medium
+    escalation_effort: high
+    fallback: [agy-neon]
+  implementer_fast:
+    agent: codex
+    model: default
+    effort: low
+    fallback: [agy-neon]
+  auditor:
+    strategy: auto-cross
+    rule: "Siempre distinto al implementador (agy si escribió codex; codex si escribió agy)."

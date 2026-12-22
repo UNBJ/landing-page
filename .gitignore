@@ -37,3 +37,6 @@ Thumbs.db
 # IDE setting folders
 .idea/
 .vscode/
+
+# Multi-agent worktrees
+.worktrees/
