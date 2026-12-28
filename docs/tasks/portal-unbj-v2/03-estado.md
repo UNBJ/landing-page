@@ -1,9 +1,10 @@
 # Estado de tarea — portal-unbj-v2
 
 - **Rama:** `task/portal-unbj-v2`
-- **Worktree:** `/Users/raulcanul/Documents/Dev/unbj-page/.worktrees/portal-unbj-v2`
+- **Worktree:** ninguno en el equipo actual; se trabaja en la raíz del repositorio (el original estaba en el equipo del desarrollador anterior)
 - **Nivel de autonomía:** Nivel 1 (Asistido)
-- **Estado actual:** **Bloques 0–8 completados y verificados con auditoría cruzada independiente (AGY sobre implementación Codex)** — esperando **Punto de Aprobación 3 (Portal completo)** antes de integrar localmente en `main`, promover decisiones a `docs/memory/` y cerrar el worktree. **Sin integración, push ni despliegue.**
+- **Estado actual:** **Bloques 0–8 completados y verificados con auditoría cruzada independiente (AGY sobre implementación Codex)** — esperando **Punto de Aprobación 3 (Portal completo)** antes de integrar localmente en `main`, promover decisiones a `docs/memory/` y cerrar el worktree. **Rama subida a GitHub; sin integración en `main` ni despliegue en Hostinger.**
+- **Reverificación (2026-12-28, clon limpio en Windows, Node 24.12):** `astro check` sin errores, 11 páginas compiladas, 28/28 pruebas. `npm ci` reporta 23 vulnerabilidades (2 críticas), sin analizar.
 
 ## Traspasos y checks ejecutados
 - [x] Apertura de worktree aislado (`wt-task open portal-unbj-v2`) y copia de `handoff.md` sin alterar la raíz

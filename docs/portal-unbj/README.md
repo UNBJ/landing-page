@@ -1,8 +1,8 @@
 # UNBJ México · Entrega de diseño
 
-**Versión en revisión: [Portal UNBJ v2 · vistas, interacciones y verificación](v2/README.md).** El inventario y las capturas de esta página corresponden a la primera propuesta. Las fuentes, restricciones editoriales y rutas siguen vigentes para v2.
+**Versión vigente, ya implementada: [Portal UNBJ v2 · vistas, interacciones y verificación](v2/README.md).** El inventario de esta página corresponde a la primera propuesta. Las fuentes, restricciones editoriales y rutas siguen vigentes para v2.
 
-[Abrir Pencil](../../unbj-page.pen) · Inicio en [escritorio](w98X5.png), [tablet](FYpjJ.png) y [móvil](w0N8ed.png) · [Producto](../../PRODUCT.md) · [Marca](../../unbj-page.marca.md)
+[Abrir Pencil](../../unbj-page.pen) · Inicio v1 en los frames `w98X5`, `FYpjJ` y `w0N8ed` del `.pen` · [Producto](../../PRODUCT.md) · [Marca](../../unbj-page.marca.md)
 
 El entregable es visual. Los botones, reproductores, menús y el mapa son estados dibujados; el código Astro/React, el alojamiento y la web publicada no se han modificado. Conservar `unbj-page-assets/` junto al `.pen`.
 
