@@ -1,4 +1,6 @@
-# Portal UNBJ v2 · Propuesta para revisión
+# Portal UNBJ v2 · Diseño aprobado
+
+> Implementado en `task/portal-unbj-v2` ([estado](../../tasks/portal-unbj-v2/03-estado.md)). Lo que abajo dice «en revisión» o «sin cambios en Astro/React» describe la entrega de diseño original. IDs, especificaciones y pendientes editoriales siguen vigentes.
 
 [Abrir Pencil](../../../unbj-page.pen) · [Inicio 1440](df5Di.png) · [Inicio 834](ygCB6.png) · [Inicio 390](Y0zLh.png) · [Comparar con la primera propuesta](../README.md)
 

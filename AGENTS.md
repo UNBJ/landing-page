@@ -1,19 +1,27 @@
-# Agent instructions
+# Instrucciones para agentes
 
-Keep this file short. Load only the reference needed for the current task.
+Fuente única de reglas del proyecto para cualquier agente. `CLAUDE.md` y `GEMINI.md` solo apuntan aquí. Mantener corto y cargar solo la referencia que necesite la tarea.
 
-## Source of truth (Project Memory)
+## Qué leer
 
-1. Read `docs/memory/product-definition.md` for product scope, users, and POC goal.
-2. Read `docs/memory/context.md` for repository map, stack, and active modules.
-3. Read `docs/memory/architecture.md` for boundaries, contracts, and security rules.
-4. Read `docs/memory/decisions.md` for active architectural decisions.
-5. Check `docs/memory/roster.yaml` (if present) for project-specific agent role overrides.
+| Documento | Cuándo |
+|---|---|
+| `PRODUCT.md` | Alcance, audiencia y decisiones de producto. |
+| `docs/memory/context.md` | Estado actual, mapa del repositorio y comandos. Leer siempre. |
+| `docs/memory/architecture.md` | Antes de tocar datos, contratos, imágenes o build. |
+| `docs/memory/decisions.md` y `learnings.md` | Decisiones vigentes y errores ya conocidos. |
+| `docs/memory/roster.yaml` | Solo si se reparte trabajo entre varios agentes. |
+| `unbj-page.marca.md` y `docs/portal-unbj/v2/README.md` | Antes de cambiar interfaz, textos o movimiento. |
+| `docs/tasks/<slug>/` | Expediente de cada tarea. La activa es `portal-unbj-v2`; empezar por `03-estado.md`. |
 
-## Workflow rules
+Son históricos y no describen el sitio actual: `.agents/AGENTS.md` y `BITACORA.md`. `pendiente-revision/` guarda diseños por eliminar: no usarlos ni borrarlos sin confirmación.
 
-- Inspect `git status` first and preserve unrelated changes.
-- Work on isolated branches/worktrees (`.worktrees/<slug>`) for parallel tasks.
-- Keep task briefs, UI handoffs, and state in `docs/tasks/<slug>/`.
-- Promote only durable decisions (3-5 lines) to `docs/memory/` when closing a task.
-- Do not change cloud state, rotate credentials, or deploy without explicit approval.
+## Reglas
+
+- Revisar `git status` primero y conservar los cambios ajenos.
+- **No ejecutar `npm run build` ni `npm run sync-photos` sin credenciales de R2**: vacían `src/data/photos.json`. Usar `npx astro build`.
+- No publicar datos provisionales. Los ejemplos van en `src/data/portal/demo.ts`; `prod.ts` solo lleva contenido confirmado.
+- Antes de dar por terminado un cambio: `npm run typecheck`, `npx astro build` y `npm test`, en ese orden (las pruebas leen `dist/`).
+- Integrar en `main`, hacer push, desplegar o tocar Hostinger, R2, DNS o credenciales requiere permiso expreso.
+- Expedientes en `docs/tasks/<slug>/`. Al cerrar una tarea, pasar a `docs/memory/` solo lo duradero (3–5 líneas).
+- Rutas relativas a la raíz en la documentación, nunca absolutas de un equipo.

@@ -1,5 +1,8 @@
 # Memoria del Proyecto: Galería de Fotos UNBJ
 
+> [!WARNING]
+> **Documento histórico de la landing CONAJEBA 2026 (junio–julio de 2026).** Las reglas vigentes están en [AGENTS.md](../AGENTS.md) y el estado en [context.md](../docs/memory/context.md). En la rama del portal v2 solo siguen en uso `/fotos/[dia]/`, `GalleryGrid`, `Lightbox` y `sync-photos.js`; las secciones de galería y programa de `index.astro` ya no existen.
+
 Este archivo sirve como bitácora y memoria del proyecto para agentes de IA y desarrolladores en futuras sesiones. Contiene el contexto de las decisiones de diseño y la arquitectura acordada para la sección de fotos del congreso.
 
 ---
@@ -42,7 +45,7 @@ Tras una sesión de alineación (`/grill-me`), se definieron las siguientes espe
 
 Todo el flujo de la galería de fotos ha sido implementado con éxito:
 
-1. **Sincronización con R2**: El script `scripts/sync-photos.js` se conecta a Cloudflare R2 y genera `src/data/photos.json` localmente antes de compilar. Cae de vuelta a un set mock de 12 fotos de Unsplash (múltiplo exacto de 2, 3 y 4 columnas para evitar espacios vacíos en el grid) si no detecta credenciales locales.
+1. **Sincronización con R2**: El script `scripts/sync-photos.js` se conecta a Cloudflare R2 y genera `src/data/photos.json` localmente antes de compilar. **Sin credenciales o si R2 falla, vacía el catálogo** (el set de muestra de Unsplash se retiró el 25-Jul-2026).
 2. **Pestañas y Collage (Landing Page)**: La sección `#galeria` en `src/pages/index.astro` cuenta con pestañas de Lunes a Jueves y collages asimétricos con bordes de 0px (estética afilada). Su cabecera fue bautizada como **"Destellos del Alba"** y el subtítulo como **"Revive los momentos más significativos del CONAJEBA 2026, día por día."**
 3. **Subpáginas Diarias (`src/pages/fotos/[dia].astro`)**: Diseñadas de forma minimalista en crema/negro. La cabecera muestra la leyenda **"Destellos del [Día]"** y el subtítulo del congreso. El menú de navegación de la derecha muestra el **Escudo SVG de la UNBJ** con enlace de retorno al home.
 4. **Visualizador Lightbox & Descargas**: El modal en React (`src/components/Lightbox.tsx`) incluye navegación táctil (deslizar/swipe) para móviles, flechas del teclado en desktop, un indicador de fotos y descarga directa mediante fetch/blob en navegadores (cayendo de vuelta a descarga directa de pestaña si hay restricciones CORS).
@@ -55,7 +58,7 @@ Todo el flujo de la galería de fotos ha sido implementado con éxito:
   ```bash
   npm run build
   ```
-  Esto generará la carpeta `dist/` y actualizará automáticamente el paquete `dist.zip` en la raíz.
+  Requiere credenciales de R2. Genera `dist/`; no actualiza `dist.zip`.
 * **Caché en Desarrollo**: Astro/Vite cachean los datos importados de JSON estáticos al inicio. Si ejecutas `npm run sync-photos` con el servidor dev encendido, debes reiniciar el servidor (`npm run dev`) para ver los cambios reflejados.
 * **Despliegues de Prueba (Vercel)**:
   * Para crear entornos de prueba/preview sin alterar producción en Hostinger, se puede usar Vercel.
@@ -69,7 +72,7 @@ Todo el flujo de la galería de fotos ha sido implementado con éxito:
 
 ## 🎨 Actualización de Diseño de Subpáginas (27-Jun-2026)
 
-Se actualizó el diseño visual de `src/pages/fotos/[dia].astro` y `src/components/GalleryGrid.tsx` para alinearlos con los 3 frames de Pencil (`gallery.pen`): Desktop (1440px), Tablet (820px) y Mobile (390px).
+Se actualizó el diseño visual de `src/pages/fotos/[dia].astro` y `src/components/GalleryGrid.tsx` para alinearlos con los 3 frames de Pencil (`gallery.pen`, ahora en `pendiente-revision/`): Desktop (1440px), Tablet (820px) y Mobile (390px).
 
 ### Cambios en `[dia].astro`
 - **Eyebrow**: cambiado de "Galería de Fotos" → `"GALERÍA"` (uppercase, letter-spacing: 2px).
@@ -117,5 +120,5 @@ Durante el congreso, la actividad que está ocurriendo se marca en vivo:
 
 > [!NOTE]
 > Para detalles de diseño iniciales y diagramas estructurales, consulta:
-> [gallery_design_plan.md](file:///Users/raulcanul/Documents/Dev/unbj-page/gallery_design_plan.md) y la guía de setup **[r2_setup_guide.md](file:///Users/raulcanul/.gemini/antigravity-cli/brain/908e3851-800c-4e9f-8213-9cf93319abf9/r2_setup_guide.md)**.
+> `gallery_design_plan.md`, eliminado el 28-Dic-2026 y disponible en el historial de Git. La guía de setup de R2 quedó en el equipo del desarrollador anterior y no está en el repositorio.
 

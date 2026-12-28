@@ -2,7 +2,7 @@
 
 **Diseño aprobado para implementación local.** Este documento cubre los bloques 1–7 del [encargo](handoff.md). El plan técnico requiere aprobación antes de tocar la aplicación. La primera revisión visual abarca Inicio completo, con estados y movimiento, antes de abordar las páginas internas. Los datos de muestra y la publicación quedan fuera de esa aprobación.
 
-**Fuente de diseño** · Abrir por MCP de Pencil `/Users/raulcanul/Documents/Dev/unbj-page/unbj-page.pen`. Conservar [unbj-page.pen](../../../unbj-page.pen) y [unbj-page-assets/](../../../unbj-page-assets/) juntos en la raíz. Para archivos de imagen, las rutas cortas de este documento parten de [unbj-page-assets/portal/](../../../unbj-page-assets/portal/). No mover ni sobrescribir los originales.
+**Fuente de diseño** · Abrir por MCP de Pencil `unbj-page.pen`, en la raíz del repositorio. Conservar [unbj-page.pen](../../../unbj-page.pen) y [unbj-page-assets/](../../../unbj-page-assets/) juntos en la raíz. Para archivos de imagen, las rutas cortas de este documento parten de [unbj-page-assets/portal/](../../../unbj-page-assets/portal/). No mover ni sobrescribir los originales.
 
 **Lectura** · [Producto](../../../PRODUCT.md) · [Marca](../../../unbj-page.marca.md) · [Estado de diseño](../../../unbj-page.diseno-estado.md) · [Guía v2](../../portal-unbj/v2/README.md) · [Fuentes, enlaces y permisos](../../portal-unbj/README.md#origen-del-contenido). Prevalecen 04–06 para composición y comportamiento. 03 aporta las bases todavía en uso. 01–02 son históricas. Las ternas siguen **escritorio / tablet / móvil** (1440 / 834 / 390 px). Las medidas indican referencias de comparación, en px salvo indicación expresa.
 

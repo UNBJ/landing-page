@@ -1,7 +1,8 @@
 # Override de roles para unbj-page
-# Reemplaza Claude/Pencil por Codex/Pencil en este proyecto.
+# Claude habilitado desde 2026-12-28. Los roles de abajo son los de la tarea portal-unbj-v2
+# (AGY y Codex); falta decidir si Claude toma alguno. No limitan el trabajo directo con un solo agente.
 
-disabled: [claude]
+disabled: []
 roles:
   orchestrator:
     agent: agy
