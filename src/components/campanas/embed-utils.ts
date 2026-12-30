@@ -17,6 +17,16 @@ export function youtubeEmbedUrl(enlace: string) {
   return 'https://www.youtube-nocookie.com/embed/' + id
 }
 
-export function embedUrl(medio: Episodio['medio']) {
+export interface Medio { proveedor: 'YouTube' | 'Spotify', formato: 'Video' | 'Audio', enlace: string }
+
+// El video va primero: es el que se muestra al abrir un episodio.
+export function medios({ enlaces }: Pick<Episodio, 'enlaces'>) {
+  const lista: Medio[] = []
+  if (enlaces.youtube) lista.push({ proveedor: 'YouTube', formato: 'Video', enlace: enlaces.youtube })
+  if (enlaces.spotify) lista.push({ proveedor: 'Spotify', formato: 'Audio', enlace: enlaces.spotify })
+  return lista
+}
+
+export function embedUrl(medio: Medio) {
   return medio.proveedor === 'Spotify' ? spotifyEmbedUrl(medio.enlace) : youtubeEmbedUrl(medio.enlace)
 }

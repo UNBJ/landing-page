@@ -4,6 +4,7 @@ import SiteHeader from '../layout/SiteHeader.astro'
 import SiteFooter from '../layout/SiteFooter.astro'
 import type { Portal } from '../../contracts/portal'
 import { ordenEditorial } from '../../lib/portal-logic'
+import { screenshots } from '../../lib/portal-assets'
 
 interface Props {
   data: Portal
@@ -13,7 +14,7 @@ interface Props {
 }
 const { data, title, description, image } = Astro.props
 const { institucion, redes } = data
-const plataformas = ordenEditorial(data.plataformas, new Date())
+const plataformas = await screenshots(ordenEditorial(data.plataformas, new Date()))
 ---
 <BaseLayout title={title + ' · UNBJ México'} {description} {image}>
   <SiteHeader slot="header" {institucion} {redes} {plataformas}/>

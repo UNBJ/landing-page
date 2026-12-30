@@ -1,9 +1,10 @@
 # Estado de tarea — portal-unbj-v2
 
 - **Rama:** `task/portal-unbj-v2`
-- **Worktree:** `/Users/raulcanul/Documents/Dev/unbj-page/.worktrees/portal-unbj-v2`
+- **Worktree:** ninguno en el equipo actual; se trabaja en la raíz del repositorio (el original estaba en el equipo del desarrollador anterior)
 - **Nivel de autonomía:** Nivel 1 (Asistido)
-- **Estado actual:** **Bloques 0–8 completados y verificados con auditoría cruzada independiente (AGY sobre implementación Codex)** — esperando **Punto de Aprobación 3 (Portal completo)** antes de integrar localmente en `main`, promover decisiones a `docs/memory/` y cerrar el worktree. **Sin integración, push ni despliegue.**
+- **Estado actual:** **Bloques 0–8 completados y verificados con auditoría cruzada independiente (AGY sobre implementación Codex)** — esperando **Punto de Aprobación 3 (Portal completo)** antes de integrar localmente en `main`, promover decisiones a `docs/memory/` y cerrar el worktree. **Rama subida a GitHub; sin integración en `main` ni despliegue en Hostinger.**
+- **Reverificación (2026-12-28, clon limpio en Windows, Node 24.12):** `astro check` sin errores, 11 páginas compiladas, 28/28 pruebas. `npm ci` reporta 23 vulnerabilidades (2 críticas), sin analizar.
 
 ## Traspasos y checks ejecutados
 - [x] Apertura de worktree aislado (`wt-task open portal-unbj-v2`) y copia de `handoff.md` sin alterar la raíz
@@ -72,10 +73,10 @@
 - **Fuentes sustitutas activas:** `DM Sans`, `Newsreader Italic` y `Bodoni Moda` mientras no existan licencias web de Satoshi / Self Modern Italic / Erstoria.
 
 ## Pendientes editoriales antes de publicar (bloquean lanzamiento público, no integración local)
-- Confirmación de cifra `43` federaciones y sellos (`fed-naranja.png`, `fed-tinta.png`, `fed.png`), más directorio oficial, siglas, territorios, logotipos y redes.
+- Directorio oficial (la cifra de 43 federaciones se confirmó el 2026-12-29), siglas, territorios, logotipos y redes.
 - Textos oficiales de presentación, misión y visión, y agenda anual completa 2027.
 - URL productiva de Campus Virtual (la recibida es staging), perfil definitivo de Facebook, enlaces de publicaciones de redes y vigencia/paquetes de CONAJEBA 2027.
-- Portada oficial de Eterno (`eterno.jpg` corresponde al episodio 20) y catálogo confirmado de enero (Oración y Ayuno).
+- Portada oficial de Eterno (`eterno.jpg` corresponde al episodio 20) y arte definitivo de Oración y Ayuno. Los catálogos de ambas campañas ya están cargados.
 - Derechos/licencias de fotografías de Galería UNBJ, fuentes de marca y cartografía (`mexicoHigh.json`).
 
 ## Métricas y aprendizaje

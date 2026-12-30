@@ -10,7 +10,7 @@ Hueso `#E9E7E1`, tinta `#1C1C1C`, azul `#2530C1`, terracota `#D85446`, oro `#DA8
 Palmore en el logotipo vectorial, nunca reconstruir el lettering. Satoshi en cuerpo, navegación y titulares en negrita. Self Modern Italic para frases expresivas y Erstoria para títulos editoriales. Los archivos locales no equivalen a una licencia web. Pencil no reconoció las familias de texto; en el lienzo se usan DM Sans, Newsreader Italic y Bodoni Moda, respectivamente. Revisar anchos y saltos al cargar las originales.
 
 ## 4. Firmas y signos
-`HxTx9` y `O0HHDG` en la página de referencias: estos SVG son los originales oscuro e inverso del lema. El identificador nacional en la navegación se deriva del archivo de Galería. Sellos del león, corazón y 43 federaciones extraídos del PDF. La cifra de 43 es provisional; si cambia hay que sustituir también la gráfica. No deformar los signos.
+`HxTx9` y `O0HHDG` en la página de referencias: estos SVG son los originales oscuro e inverso del lema. El identificador nacional en la navegación se deriva del archivo de Galería. Sellos del león, corazón y 43 federaciones extraídos del PDF. La cifra de 43 se confirmó el 2026-12-29; si cambia hay que sustituir también la gráfica. No deformar los signos.
 
 ## 5. Fotografía
 Selección de la colección CONAJEBA 2026 · Como el Alba. Alternar color natural con blanco y negro ligeramente cálido. Borde de impresión de 5–8 px, sombras cortas y giro de 4–10° únicamente en composiciones de álbum. No cubrir ojos ni texto con sellos. En móvil recomponer las imágenes debajo del mensaje. Las fotos de 2026 ilustran la comunidad; no presentarlas como tomadas en 2027. Validar autorizaciones antes de publicación.

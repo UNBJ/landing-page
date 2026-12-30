@@ -1,8 +1,8 @@
 # UNBJ México · Entrega de diseño
 
-**Versión en revisión: [Portal UNBJ v2 · vistas, interacciones y verificación](v2/README.md).** El inventario y las capturas de esta página corresponden a la primera propuesta. Las fuentes, restricciones editoriales y rutas siguen vigentes para v2.
+**Versión vigente, ya implementada: [Portal UNBJ v2 · vistas, interacciones y verificación](v2/README.md).** El inventario de esta página corresponde a la primera propuesta. Las fuentes, restricciones editoriales y rutas siguen vigentes para v2.
 
-[Abrir Pencil](../../unbj-page.pen) · Inicio en [escritorio](w98X5.png), [tablet](FYpjJ.png) y [móvil](w0N8ed.png) · [Producto](../../PRODUCT.md) · [Marca](../../unbj-page.marca.md)
+[Abrir Pencil](../../unbj-page.pen) · Inicio v1 en los frames `w98X5`, `FYpjJ` y `w0N8ed` del `.pen` · [Producto](../../PRODUCT.md) · [Marca](../../unbj-page.marca.md)
 
 El entregable es visual. Los botones, reproductores, menús y el mapa son estados dibujados; el código Astro/React, el alojamiento y la web publicada no se han modificado. Conservar `unbj-page-assets/` junto al `.pen`.
 
@@ -11,7 +11,7 @@ El entregable es visual. Los botones, reproductores, menús y el mapa son estado
 | Elemento | Qué se utilizó y qué falta |
 |---|---|
 | Institución | La presentación, misión y visión son propuestas, no declaraciones oficiales. Revisar con la directiva. Mantener el texto de Juan 17:21 del sitio actual. |
-| Federaciones | **43 es provisional.** La ficha de Coahuila demuestra la interacción. El nombre procede del catálogo de CONAJEBA; NC, FJBNC y enlaces son referencias de diseño. Confirmar nombres, cobertura, logotipos, siglas y redes. No importar sin revisión el catálogo de inscripciones: incluye duplicados y respuestas libres. |
+| Federaciones | 43 confirmado el 2026-12-29. La ficha de Coahuila demuestra la interacción. El nombre procede del catálogo de CONAJEBA; NC, FJBNC y enlaces son referencias de diseño. Confirmar nombres, cobertura, logotipos, siglas y redes. No importar sin revisión el catálogo de inscripciones: incluye duplicados y respuestas libres. |
 | Agenda | **Taller de liderazgo juvenil, 10 de julio de 2027, y encuentro de Saltillo, 17 de julio, horario incluido, son ejemplos. No publicarlos.** CONAJEBA sí anuncia 26–30 de julio de 2027, Torreón, Coahuila. Comprobar vigencia de inscripciones. |
 | Devocionales | Octubre de 2026: serie Eterno, selección de episodios contrastados con Spotify y YouTube. El destacado del 30 de octubre representa el estado histórico, no la campaña actual. Enero de 2026: arte de muestra del PDF; confirmar versión final, días y enlaces por episodio. Hasta entonces se muestra el acceso a canales, no una lista inventada. |
 | Medios | Confirmar autorización de fotografías para portada, licencias de fuentes y cartografía, enlaces originales de cada publicación y perfil de Facebook definitivo. Confirmar dominio público de Campus: el recibido es **staging**. |

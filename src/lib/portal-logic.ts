@@ -1,4 +1,4 @@
-import type { Actividad, Campana, Episodio, Federacion, Vigencia } from '../contracts/portal.ts'
+import type { Actividad, Campana, Convocatoria, Episodio, Federacion, Vigencia } from '../contracts/portal.ts'
 
 export function vigente(periodo: Vigencia, ahora: Date) {
   return Date.parse(periodo.inicio) <= ahora.getTime() && ahora.getTime() < Date.parse(periodo.fin)
@@ -26,6 +26,10 @@ export function filtrarActividades(items: readonly Actividad[], ahora: Date, fil
 
 export function proximasActividades(items: readonly Actividad[], ahora: Date) {
   return filtrarActividades(items, ahora).filter(a => Date.parse(a.fin) > ahora.getTime()).slice(0, 3)
+}
+
+export function registroAbierto(items: readonly Convocatoria[], ahora: Date) {
+  return items.find(c => c.actividadId === 'conajeba-2027' && vigente(c.vigencia, ahora))
 }
 
 export function campanaActiva(items: readonly Campana[], ahora: Date) {

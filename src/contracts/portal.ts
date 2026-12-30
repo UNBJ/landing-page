@@ -50,13 +50,11 @@ export const Federacion = z.strictObject({
 export type Federacion = z.infer<typeof Federacion>
 
 export const Episodio = z.strictObject({
-  id, numero: z.int().positive(), titulo: texto, autor: texto, fecha: z.iso.date(),
-  medio: z.discriminatedUnion('proveedor', [
-    z.strictObject({ proveedor: z.literal('Spotify'), formato: z.literal('Audio'),
-      enlace: enlace.regex(/^https:\/\/open\.spotify\.com\/episode\/[\w]+/) }),
-    z.strictObject({ proveedor: z.literal('YouTube'), formato: z.literal('Video'),
-      enlace: enlace.regex(/^https:\/\/(?:www\.)?youtube\.com\/watch\?v=[\w-]+/) }),
-  ]),
+  numero: z.int().positive(), titulo: texto, autor: texto, fecha: z.iso.date(),
+  enlaces: z.strictObject({
+    youtube: enlace.regex(/^https:\/\/(?:www\.)?youtube\.com\/watch\?v=[\w-]+/).optional(),
+    spotify: enlace.regex(/^https:\/\/open\.spotify\.com\/episode\/[\w]+/).optional(),
+  }).refine(e => e.youtube || e.spotify, 'Falta el enlace del episodio'),
 })
 export type Episodio = z.infer<typeof Episodio>
 
@@ -65,9 +63,9 @@ function unicos<T>(lista: T[], clave: (item: T) => string | number) {
 }
 export const Campana = z.strictObject({
   slug: id, nombre: texto, serie: texto, descripcion: texto, mes: texto.regex(/^\d{4}-(0[1-9]|1[0-2])$/),
-  imagen: imagen.optional(), vigencia: Vigencia.optional(), episodios: z.array(Episodio),
-}).refine(c => unicos(c.episodios, e => e.id) && unicos(c.episodios, e => e.numero),
-  'Episodio duplicado')
+  unidad: z.enum(['Episodio', 'Día']), imagen: imagen.optional(), vigencia: Vigencia.optional(),
+  episodios: z.array(Episodio),
+}).refine(c => unicos(c.episodios, e => e.numero), 'Episodio duplicado')
 export type Campana = z.infer<typeof Campana>
 
 const editorial = { id, orden: z.int().nonnegative(), imagen, alt: z.string(), vigencia: Vigencia.optional() }
@@ -79,11 +77,20 @@ export const PublicacionComunidad = z.strictObject({
   ...editorial, enlace: enlace.optional(), movil: imagen.optional(), ordenMovil: z.int().nonnegative().optional(),
 })
 export type PublicacionComunidad = z.infer<typeof PublicacionComunidad>
-export const Convocatoria = z.strictObject({ id, actividadId: id, accion: texto, enlace, vigencia: Vigencia })
+export const Paquete = z.strictObject({ nombre: texto, precio: z.number().positive(), incluye: texto })
+export type Paquete = z.infer<typeof Paquete>
+export const Convocatoria = z.strictObject({
+  id, actividadId: id, accion: texto, enlace, vigencia: Vigencia,
+  paquetes: z.array(Paquete).optional(), condiciones: texto.optional(),
+})
 export type Convocatoria = z.infer<typeof Convocatoria>
 export const Institucion = z.strictObject({
-  nombre: texto, lema: texto, cita: texto, referencia: texto, presentacion: texto.optional(),
+  nombre: texto, lema: texto, cita: texto, referencia: texto,
   mision: texto.optional(), vision: texto.optional(), totalFederaciones: z.int().positive().optional(),
+  // x: centro de cada persona, y: parte alta de su cabeza, en % de la foto.
+  directiva: z.strictObject({ imagen, integrantes: z.array(z.strictObject({
+    nombre: texto, cargo: texto, x: z.number().min(0).max(100), y: z.number().min(0).max(100), pareja: z.boolean().optional(),
+  })).min(1) }).optional(),
   sellos: z.strictObject({ naranja: imagen, tinta: imagen, inverso: imagen }).optional(),
 })
 export type Institucion = z.infer<typeof Institucion>

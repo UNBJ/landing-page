@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Episodio } from '../../contracts/portal'
+import type { Campana, Episodio } from '../../contracts/portal'
 import { Icon } from '../ui/Icons'
-import { embedUrl } from './embed-utils'
+import { embedUrl, medios, type Medio } from './embed-utils'
 import './devocionales.css'
 
-function Reproductor({ episodio }: { episodio: Episodio }) {
-  const { medio, titulo } = episodio
+function Reproductor({ medio, titulo }: { medio: Medio, titulo: string }) {
   const src = embedUrl(medio)
   const video = medio.formato === 'Video'
   const [estado, cambiar] = useState<'inicial' | 'cargando' | 'listo' | 'error'>('inicial')
@@ -57,15 +56,17 @@ function Reproductor({ episodio }: { episodio: Episodio }) {
   </div>
 }
 
-interface Props { episodios: Episodio[], inicial: string }
+interface Props { episodios: Episodio[], unidad: Campana['unidad'], inicial: number }
 
-export default function Devocionales({ episodios, inicial }: Props) {
-  const [id, seleccionar] = useState(inicial)
+export default function Devocionales({ episodios, unidad, inicial }: Props) {
+  const [numero, seleccionar] = useState(inicial)
+  const [formato, preferir] = useState<Medio['formato']>('Video')
   const [limite, mostrar] = useState(episodios.length)
   const [interactivo, activar] = useState(false)
   const panel = useRef<HTMLElement>(null)
-  const actual = episodios.find(e => e.id === id)!
-  const { medio } = actual
+  const actual = episodios.find(e => e.numero === numero)!
+  const opciones = medios(actual)
+  const medio = opciones.find(m => m.formato === formato) ?? opciones[0]
   useEffect(() => {
     activar(true)
     mostrar(5)
@@ -74,41 +75,55 @@ export default function Devocionales({ episodios, inicial }: Props) {
     <section className="dark" id="reproductor" ref={panel} tabIndex={-1} aria-labelledby="titulo-episodio">
       <div className="container panel">
         <div aria-live="polite" aria-atomic="true">
-          <strong>Episodio {actual.numero}　/　{medio.formato} · {medio.proveedor}</strong>
+          <strong>{unidad} {actual.numero}　/　{medio.formato} · {medio.proveedor}</strong>
           <h2 id="titulo-episodio">{actual.titulo}</h2>
           <p>{actual.autor}</p>
           <a className="btn btn--light" href={medio.enlace}>Abrir en {medio.proveedor} <Icon name="arrow-up-right"/></a>
         </div>
-        <Reproductor key={id} episodio={actual}/>
+        <div className="escena">
+          {opciones.length > 1 && <div className="formatos" role="group" aria-label="Formato">
+            {opciones.map(m => <a key={m.formato} href={m.enlace} aria-current={m === medio ? 'true' : undefined}
+              onClick={event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+                event.preventDefault()
+                preferir(m.formato)
+              }}>
+              <Icon name={m.proveedor === 'Spotify' ? 'spotify' : 'youtube'}/>{m.formato === 'Audio' ? 'Escuchar audio' : 'Ver video'}
+            </a>)}
+          </div>}
+          <Reproductor key={medio.enlace} medio={medio} titulo={actual.titulo}/>
+        </div>
       </div>
     </section>
     <section className="container lista">
       <h2 className="section-title">Devocionales</h2>
       <ol>
         {episodios.slice(0,limite).map(e => {
-          const elegido = e.id === id
-          return <li key={e.id}>
-            <a className="fila action-row" href={e.medio.enlace} aria-current={elegido ? 'true' : undefined}
+          const elegido = e.numero === numero
+          const formatos = medios(e)
+          return <li key={e.numero}>
+            <a className="fila action-row" href={formatos[0].enlace} aria-current={elegido ? 'true' : undefined}
               aria-controls={interactivo ? 'reproductor' : undefined}
               onClick={event => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
                 event.preventDefault()
-                seleccionar(e.id)
+                seleccionar(e.numero)
                 panel.current?.focus({ preventScroll:true })
                 panel.current?.scrollIntoView({ block:'start' })
               }}>
               <b>{e.numero}</b>
               <span className="datos"><strong>{e.titulo}</strong>{e.autor}</span>
               <span className="opciones">
-                <span><Icon name={e.medio.proveedor === 'Spotify' ? 'spotify' : 'youtube'}/>{e.medio.formato} · {e.medio.proveedor}</span>
-                <span><Icon name={elegido ? 'check' : 'arrow-up-right'}/>{elegido ? 'Seleccionado' : e.medio.formato === 'Audio' ? 'Escuchar' : 'Ver video'}</span>
+                <span>{formatos.map(m => <Icon key={m.formato} name={m.proveedor === 'Spotify' ? 'spotify' : 'youtube'}/>)}
+                  {formatos.length > 1 ? 'Video y audio' : formatos[0].formato + ' · ' + formatos[0].proveedor}</span>
+                <span><Icon name={elegido ? 'check' : 'arrow-up-right'}/>{elegido ? 'Seleccionado' : formatos.length > 1 ? 'Abrir' : formatos[0].formato === 'Audio' ? 'Escuchar' : 'Ver video'}</span>
               </span>
             </a>
           </li>
         })}
       </ol>
       {limite < episodios.length && <button className="btn btn--light" onClick={() => mostrar(limite + 5)}>
-        Ver más episodios <Icon name="plus"/>
+        Ver más devocionales <Icon name="plus"/>
       </button>}
     </section>
   </div>

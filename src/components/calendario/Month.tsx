@@ -1,12 +1,13 @@
 import { Icon } from '../ui/Icons'
 import { count, format, includesDay, weeks, type EventItem } from './calendar-utils'
-import { Rows } from './Events'
+import type { ReactNode } from 'react'
 
 type Props = {
   items: EventItem[], day: string, select: (day: string) => void, open: (item: EventItem) => void
+  rows: (items: EventItem[]) => ReactNode
 }
 
-export default function Month({ items, day, select, open }: Props) {
+export default function Month({ items, day, select, open, rows }: Props) {
   const month = day.slice(0,7)
   const selected = items.filter(a => includesDay(a,day))
   return <>
@@ -50,9 +51,9 @@ export default function Month({ items, day, select, open }: Props) {
     </div>
     <div className="cal-summary">{count(items.length)} en {format(day,{month:'long'})}
       <span>Selección: {format(day,{weekday:'long', day:'numeric'})}</span></div>
-    <section className="cal-mobile">
+    {items.length > 0 && <section className="cal-mobile">
       <h3>{format(day,{weekday:'long',day:'numeric',month:'long'}).replace(',','')}</h3>
-      {selected.length ? <Rows items={selected} open={open}/> : <p>Sin actividades este día.</p>}
-    </section>
+      {selected.length ? rows(selected) : <p>Sin actividades este día.</p>}
+    </section>}
   </>
 }

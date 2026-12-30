@@ -3,8 +3,14 @@
 .devocionales .panel strong { color:var(--oro); font-size:13px; text-transform:uppercase; letter-spacing:.11em }
 .devocionales .panel h2 { font-size:clamp(29px,3.3vw,46px); line-height:1.12; letter-spacing:-.035em; margin:24px 0; max-width:19ch }
 .devocionales .panel p { font-size:clamp(17px,1.6vw,22px); margin-bottom:32px }
+.devocionales .escena { min-width:0 }
+.devocionales .formatos { display:flex; gap:8px; margin-bottom:16px }
+.devocionales .formatos a { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border:1px solid currentColor; border-radius:99px; color:var(--hueso); font-size:15px; font-weight:700; text-decoration:none }
+.devocionales .formatos a:hover { text-decoration:underline }
+.devocionales .formatos a[aria-current] { background:var(--hueso); border-color:var(--hueso); color:var(--tinta) }
+.devocionales .formatos svg { width:20px; height:20px; flex:none }
 .devocionales .medio { position:relative; min-width:0; display:grid; align-items:center; margin-bottom:44px; border-radius:15px; background:#801D19 }
-.devocionales .audio { min-height:174px }
+.devocionales .audio { min-height:152px }
 .devocionales .video { aspect-ratio:16/9; width:100%; background:black }
 .devocionales iframe { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:inherit }
 .devocionales .ayuda { position:absolute; top:100%; right:0; background:none; border:0; text-decoration:underline; font-size:14px }
@@ -32,5 +38,5 @@
   .devocionales .opciones { grid-column:3; flex-direction:column; font-size:1em }
 }
 @media(min-width:1200px){
-  .devocionales .audio { min-height:252px }
+  .devocionales .audio { min-height:232px }
 }

@@ -10,7 +10,7 @@ export const categories = {
 } satisfies Record<Actividad['categoria'], string>
 export const keys = Object.keys(categories) as Actividad['categoria'][]
 export type Filters = { cat: Actividad['categoria'][], mod?: Actividad['modalidad'] }
-export type Selection = Filters & { vista: 'mes' | 'lista', dia: string, evento?: string }
+export type Selection = Filters & { vista: 'proxima' | 'mes' | 'lista', dia: string, evento?: string }
 
 export function localDate(date: Date, timeZone: string) {
   return date.toLocaleDateString('sv-SE', { timeZone })
@@ -24,6 +24,18 @@ export type EventItem = ReturnType<typeof dated>
 
 export function format(day: string, options: Intl.DateTimeFormatOptions) {
   return new Date(day).toLocaleDateString('es-MX', { ...options, timeZone: 'UTC' })
+}
+export function dateRange({ first, last }: EventItem) {
+  const long = { day: 'numeric', month: 'long', year: 'numeric' } as const
+  if (first === last) return format(first, long)
+  return format(first, first.slice(0,7) === last.slice(0,7) ? { day: 'numeric' }
+    : first.slice(0,4) === last.slice(0,4) ? { day: 'numeric', month: 'long' } : long) + ' al ' + format(last, long)
+}
+export function hours(a: EventItem) {
+  const time = (iso: string) => new Date(iso).toLocaleTimeString('es-MX', {
+    timeZone: a.zona, hourCycle: 'h23', hour: '2-digit', minute: '2-digit',
+  })
+  return time(a.inicio) + ' a ' + time(a.fin)
 }
 export const count = (n: number) => n + (n === 1 ? ' actividad' : ' actividades')
 export const includesDay = (a: EventItem, day: string) => a.first <= day && day <= a.last
@@ -65,13 +77,15 @@ export function readSelection(params: URLSearchParams, items: EventItem[], today
   if (/^[1-9]\d{3}-(0[1-9]|1[012])$/.test(month) && !dia.startsWith(month)) dia = month + '-01'
   if (event && !includesDay(event,dia)) dia = event.first
   const values = params.getAll('cat').flatMap(s => s.split(','))
-  const mod = params.get('mod')
-  return { dia, evento: event?.id, vista: params.get('vista') === 'lista' ? 'lista' : 'mes',
+  const mod = params.get('mod'), vista = params.get('vista')
+  return { dia, evento: event?.id, 
+    // Sin vista explícita, un enlace con fecha abre el mes y lo demás, la próxima actividad.
+    vista: vista === 'lista' || vista === 'mes' ? vista : vista !== 'proxima' && (day || month) ? 'mes' : 'proxima',
     cat: keys.filter(k => values.includes(k)), mod: mod === 'Presencial' || mod === 'En línea' ? mod : undefined }
 }
 
 export function query({ vista, dia, cat, mod, evento }: Selection) {
-  const params = new URLSearchParams({ vista, mes: dia.slice(0,7), dia })
+  const params = new URLSearchParams(vista === 'proxima' ? { vista } : { vista, mes: dia.slice(0,7), dia })
   if (cat.length) params.set('cat', cat.join(','))
   if (mod) params.set('mod', mod)
   if (evento) params.set('evento', evento)

@@ -4,9 +4,9 @@ import type { Plataforma } from '../contracts/portal'
 // Evitar que Astro emita los originales de demostración en el sitio estático.
 type ImageModule = { default: ImageMetadata }
 const assets = import.meta.glob<ImageModule>([
-  '../assets/portal/{45,279m,34m,186,74,187,281,53m,web0,web2}.jpg',
-  '../assets/portal/{corazon,leon-naranja,logo-unbj,logo-unbj-white}.png',
-  '../assets/portal/v2/{movil1,movil2}.jpg',
+  '../assets/portal/{45,279m,34m,186,187,53m,campana,federaciones,web0,web1}.jpg',
+  '../assets/portal/{corazon,directiva,fed,fed-naranja,fed-tinta,leon-naranja,logo-unbj,logo-unbj-white}.png',
+  '../assets/portal/v2/{movil0,movil1}.jpg',
 ])
 
 export async function asset(name: string) {

@@ -1,8 +1,10 @@
 ---
 import { Image } from 'astro:assets'
 import PortalPage from '../../components/campanas/PortalPage.astro'
+import { medios } from '../../components/campanas/embed-utils'
 import { fechaLocal, mesTexto } from '../../components/campanas/fechas'
 import { Icon } from '../../components/ui/Icons'
+import type { Campana } from '../../contracts/portal'
 import { asset, optimized } from '../../lib/portal-assets'
 import { getPortalData } from '../../lib/portal-data'
 import { campanaActiva, ultimoEpisodio } from '../../lib/portal-logic'
@@ -14,6 +16,9 @@ const hoy = fechaLocal(now)
 const episodio = activa && ultimoEpisodio(activa.episodios, hoy)
 const archivo = [...data.campanas].sort((a,b) => b.mes.localeCompare(a.mes))
 const years = [...new Set(archivo.map(c => c.mes.slice(0,4)))]
+// Sin episodios cargados, la ficha enlaza a los dos canales.
+const canales = (c: Campana) => (['Spotify', 'YouTube'] as const).filter(p =>
+  !c.episodios.length || c.episodios.some(e => medios(e).some(m => m.proveedor === p)))
 const description = 'Vuelve a escuchar los devocionales de cada campaña en Spotify y YouTube.'
 ---
 <PortalPage {data} title="Campañas" {description} image={await optimized('53m.jpg', 800)}>
@@ -24,7 +29,7 @@ const description = 'Vuelve a escuchar los devocionales de cada campaña en Spot
       <p>{description}</p>
     </div>
     <div class="collage">
-      <Image class="photo" src={await asset('53m.jpg')} width={800} alt="" data-motion="foto" loading="eager"/>
+      <Image class="photo" src={await asset('campana.jpg')} width={800} alt="" data-motion="foto" loading="eager"/>
       <Image class="lion" src={await asset('leon-naranja.png')} width={290} alt="" data-motion="sello"/>
     </div>
   </div>
@@ -35,7 +40,7 @@ const description = 'Vuelve a escuchar los devocionales de cada campaña en Spot
           {episodio && '　/　' + new Date(episodio.fecha + 'T12:00Z').toLocaleDateString('es-MX',{day:'numeric',month:'short',timeZone:'UTC'})}</strong>
         <h2 class="emphasis">{activa.serie}</h2>
         {episodio && <><p>{episodio.titulo}</p><a class="btn btn--light" href={`/campanas/${activa.slug}/#reproductor`}>
-          {episodio.medio.formato === 'Audio' ? 'Escuchar el episodio' : 'Ver el episodio'} <Icon name="arrow-right"/></a></>}
+          {medios(episodio)[0].formato === 'Audio' ? 'Escuchar el episodio' : 'Ver el episodio'} <Icon name="arrow-right"/></a></>}
         <a class="link" href={`/campanas/${activa.slug}/`}>Ver campaña</a>
       </div>
       {activa.imagen && <Image src={await asset(activa.imagen)} width={676} alt=""/>}
@@ -51,7 +56,7 @@ const description = 'Vuelve a escuchar los devocionales de cada campaña en Spot
             <time datetime={c.mes}>{mesTexto(c.mes)}</time>
             <h3>{c.serie}</h3>
             <p>{c.descripcion}</p>
-            <div class="formats"><Icon name="spotify"/> Spotify <Icon name="youtube"/> YouTube</div>
+            <div class="formats">{canales(c).map(p => <><Icon name={p === 'Spotify' ? 'spotify' : 'youtube'}/> {p} </>)}</div>
             <a class="link" href={`/campanas/${c.slug}/`}>Ver devocionales<span class="sr-only"> de {c.serie}</span><Icon name="arrow-right"/></a>
           </div>
         </article>)}
@@ -87,7 +92,7 @@ const description = 'Vuelve a escuchar los devocionales de cada campaña en Spot
   h3 { font-size:23px; font-weight:900; letter-spacing:-.04em; margin:8px 0; line-height:1.1 }
   .formats,.link { display:flex; gap:5px; align-items:center; font-size:13px; margin-top:16px; flex-wrap:wrap }
   .formats :global(svg) { width:1.25em }
-  .formats :global(svg:last-child) { margin-left:4px }
+  .formats :global(svg ~ svg) { margin-left:4px }
   .link { display:inline-flex; font-weight:750; font-size:16px; margin-top:6px; text-decoration:none; gap:8px }
   .link:hover,nav a:hover { text-decoration:underline }
   @media(max-width:359px){

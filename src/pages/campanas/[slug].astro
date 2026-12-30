@@ -43,7 +43,7 @@ const canales = data.redes.filter(r => r.nombre === 'Spotify' || r.nombre === 'Y
       </div>
     </div>
   </div>
-  {ultimo ? <Devocionales client:load {episodios} inicial={ultimo.id}/> :
+  {ultimo ? <Devocionales client:load {episodios} unidad={campana.unidad} inicial={ultimo.numero}/> :
     <section class="channels">
       <div class="container">
         <h2 class="section-title">Devocionales</h2>
@@ -64,6 +64,7 @@ const canales = data.redes.filter(r => r.nombre === 'Spotify' || r.nombre === 'Y
   nav a:hover { text-decoration:underline }
   .intro { margin-top:28px; display:flex; flex-direction:row-reverse; align-items:center; justify-content:space-between; gap:6% }
   img { width:31%; max-width:312px; border-radius:8px; box-shadow:0 10px 20px #27160b20; flex:none }
+  .cover:not(.gold) .copy { margin-right:auto }
   .meta { color:var(--acento); font-weight:800; letter-spacing:.1em; text-transform:uppercase; font-size:clamp(11px,1.4vw,14px) }
   h1 { margin-block:20px 12px; font-size:clamp(48px,17vw,76px); line-height:1.05 }
   p { font-size:clamp(16px,2vw,22px); max-width:34em }

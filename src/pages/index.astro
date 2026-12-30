@@ -3,33 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import SiteHeader from '../components/layout/SiteHeader.astro'
 import SiteFooter from '../components/layout/SiteFooter.astro'
 import Hero from '../components/home/Hero.astro'
-import Notice from '../components/home/Notice.astro'
-import Agenda from '../components/home/Agenda.astro'
 import About from '../components/home/About.astro'
 import Congress from '../components/home/Congress.astro'
 import Platforms from '../components/home/Platforms'
-import Campaigns from '../components/home/Campaigns.astro'
-import Community from '../components/home/Community.astro'
 import { getPortalData } from '../lib/portal-data'
-import { ordenEditorial, proximasActividades, vigente } from '../lib/portal-logic'
+import { ordenEditorial, registroAbierto } from '../lib/portal-logic'
 import { screenshots } from '../lib/portal-assets'
 
 const data = await getPortalData()
 const now = new Date()
 const { institucion, redes } = data
-const notice = data.convocatorias.find(c => c.actividadId === 'conajeba-2027' && vigente(c.vigencia,now))
+const registro = registroAbierto(data.convocatorias,now)
 const plataformas = await screenshots(ordenEditorial(data.plataformas,now))
 ---
 <BaseLayout title={institucion.lema + ' · UNBJ México'}
-  description="Conoce a la Unión Nacional Bautista de Jóvenes, consulta las próximas actividades y escucha los devocionales de nuestras campañas.">
+  description="Inscríbete a CONAJEBA 2027, del 26 al 30 de julio en Torreón, Coahuila, y conoce a la Unión Nacional Bautista de Jóvenes de México.">
   <SiteHeader slot="header" {institucion} {redes} {plataformas}/>
-  <Hero institution={institucion}/>
-  {notice && <Notice {notice}/>}
-  <Agenda items={proximasActividades(data.actividades,now)}/>
-  <About institution={institucion}/>
-  <Congress {notice}/>
+  <Hero institution={institucion} {registro}/>
+  <Congress {registro}/>
   {plataformas.length > 0 && <Platforms client:load items={plataformas}/>}
-  <Campaigns items={data.campanas} {now}/>
-  <Community {redes} publicaciones={ordenEditorial(data.publicaciones,now)}/>
+  <About institution={institucion}/>
   <SiteFooter slot="footer" {institucion} {redes}/>
 </BaseLayout>

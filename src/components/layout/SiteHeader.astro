@@ -1,15 +1,19 @@
 ---
 import type { Portal } from '../../contracts/portal'
 import { optimized } from '../../lib/portal-assets'
+import { getPortalData } from '../../lib/portal-data'
+import { registroAbierto } from '../../lib/portal-logic'
 import SiteHeaderNav from './SiteHeaderNav'
 import './header.css'
 
 interface Props extends Pick<Portal, 'institucion' | 'redes' | 'plataformas'> {}
 const { institucion, redes, plataformas } = Astro.props
+const registro = registroAbierto((await getPortalData()).convocatorias, new Date())
 ---
 <div id="inicio"></div>
 <header class="site-header" data-motion="cabecera">
   <SiteHeaderNav client:load redes={redes} plataformas={plataformas} path={Astro.url.pathname}
+    registro={registro && { enlace: registro.enlace, vigencia: registro.vigencia }}
     logo={await optimized('logo-unbj.png', 96)}
     sello={institucion.sellos && await optimized(institucion.sellos.tinta, 210)}
     leon={await optimized('leon-naranja.png', 210)} />

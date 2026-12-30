@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { demo } from '../../src/data/portal/demo.ts'
 import { generateICS } from '../../src/components/calendario/ics.ts'
-import { dated, filterEvents, includesDay, query, readSelection, weeks } from '../../src/components/calendario/calendar-utils.ts'
+import { dated, dateRange, filterEvents, includesDay, query, readSelection, weeks } from '../../src/components/calendario/calendar-utils.ts'
 import { spotifyEmbedUrl, youtubeEmbedUrl } from '../../src/components/campanas/embed-utils.ts'
 import { estados } from '../../src/components/conocenos/entidades.ts'
 
@@ -41,6 +41,22 @@ test('la URL conserva vista, fecha, filtros y evento al serializar y volver a le
   assert.equal(new URLSearchParams(url).get('mes'), '2027-07')
   assert.deepEqual(parse(url), selection)
   assert.equal(parse('?mes=2027-02&dia=2027-02-30').dia, '2027-02-01')
+})
+
+test('abre en la próxima actividad y respeta los enlaces con fecha', () => {
+  const leer = (url: string) => readSelection(new URLSearchParams(url), [evento], '2027-01-01')
+  assert.equal(leer('').vista, 'proxima')
+  assert.equal(leer('').dia, '2027-07-26')
+  assert.equal(query(leer('')), '?vista=proxima')
+  assert.equal(leer('?mes=2027-02').vista, 'mes')
+  assert.equal(leer('?vista=lista').vista, 'lista')
+  assert.equal(leer('?vista=proxima&mes=2027-02').vista, 'proxima')
+})
+
+test('las fechas se leen completas en uno o varios días', () => {
+  assert.equal(dateRange(evento), '26 al 30 de julio de 2027')
+  assert.equal(dateRange({ ...evento, last: '2027-07-26' }), '26 de julio de 2027')
+  assert.equal(dateRange({ ...evento, last: '2027-08-02' }), '26 de julio al 2 de agosto de 2027')
 })
 
 test('julio se muestra en semanas completas de lunes a domingo y el congreso cuenta una vez', () => {

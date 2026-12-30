@@ -7,7 +7,8 @@ html:has(#site-menu[open]) { overflow: hidden }
 .wordmark img { width:38px; height:40px; object-fit:contain }
 .topbar button { background:none; border:0; padding:0 }
 .top-channel { margin-left:auto; min-height:46px; width:136px; padding-inline:12px; gap:7px }
-.top-channel svg:last-child,.menu-trigger,.menu-lion { display:none }
+.top-channel:not(.top-registro) svg:last-child,.menu-trigger,.menu-lion { display:none }
+.top-registro { white-space:nowrap; padding-inline:8px }
 .js .menu-trigger { display:flex }
 #site-menu { margin:0; padding:0 var(--margen) 40px; width:100%; max-width:none; height:100dvh; max-height:none; border:0; background:var(--oro); color:var(--tinta); overscroll-behavior:contain }
 .menu-top { min-height:92px; margin-bottom:22px; background:inherit; position:sticky; top:0; z-index:1 }
@@ -21,9 +22,11 @@ html:has(#site-menu[open]) { overflow: hidden }
 .menu-bottom { display:grid; justify-items:start; gap:22px; margin-top:36px }
 .menu-bottom img { transform:rotate(10deg) }
 @media(max-width:369px){
- .top-channel { width:46px }
- .top-channel span,.top-channel svg:first-of-type { display:none }
- .top-channel svg:last-child { display:block; width:24px; height:24px }
+ .topbar { gap:6px }
+ .top-channel:not(.top-registro) { width:46px }
+ .top-channel:not(.top-registro) :is(span,svg:first-of-type),.top-registro svg { display:none }
+ .top-channel:not(.top-registro) svg:last-child { display:block; width:24px; height:24px }
+ .top-registro { width:auto; padding-inline:10px; font-size:14px }
  #site-menu nav > :is(button,a) { font-size:29px }
 }
 @media(min-width:768px){

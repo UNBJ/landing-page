@@ -20,4 +20,4 @@ El portal público permanente de la Unión Nacional Bautista de Jóvenes ayuda a
 
 ## Stack y alcance
 
-Astro SSG, islas React y TypeScript estricto; sitio en Hostinger. Esta entrega es diseño y especificación, sin cambios de aplicación ni despliegue. No añadir un CMS sin nueva decisión. [Guía de implementación y pendientes](docs/portal-unbj/README.md).
+Astro SSG, islas React y TypeScript estricto; sitio en Hostinger. Implementado en la rama `task/portal-unbj-v2`, sin integrar ni publicar ([estado](docs/memory/context.md)). No añadir un CMS sin nueva decisión. [Guía de diseño y pendientes editoriales](docs/portal-unbj/README.md).
