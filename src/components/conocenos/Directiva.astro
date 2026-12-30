@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets'
+import { asset } from '../../lib/portal-assets'
+import type { Institucion } from '../../contracts/portal'
+interface Props { directiva: NonNullable<Institucion['directiva']> }
+const { imagen, integrantes } = Astro.props.directiva
+const foto = await asset(imagen)
+---
+<section class="container" id="directiva" aria-labelledby="titulo-directiva">
+  <h2 id="titulo-directiva" class="section-title">Directiva UNBJ</h2>
+  <ul role="list">
+    {integrantes.map(({ nombre, cargo, x, y, pareja }) => <li class:list={{ pareja }} style={{ '--x':x+'%', '--y':y+'%' }}>
+      <div class="recorte"><Image src={foto} alt="" widths={[1306,1920]} sizes="(min-width:768px) 1700px, 435px"/></div>
+      <strong>{nombre}</strong>
+      <span>{cargo}</span>
+    </li>)}
+  </ul>
+  <Image class="grupo" src={foto} alt="Integrantes de la directiva de la UNBJ" widths={[768,1280,1920]} sizes="(min-width:1440px) 1280px, 91vw"/>
+</section>
+<style>
+  section { padding-block:52px 56px }
+  h2 { font-size:clamp(28px,9vw,48px) }
+  ul { list-style:none; margin:32px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 10px }
+  li { display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; font-size:14px; overflow-wrap:normal }
+  strong { font-size:16px; font-weight:800; line-height:1.2; width:min-content }
+  span { color:var(--naranjaTexto); font-weight:600; line-height:1.3; max-width:8em }
+  .pareja { grid-column:1/-1 }
+  .pareja strong { width:auto; max-width:9.5em; text-wrap:balance }
+  .pareja span { max-width:none }
+  /* En celular se recorta la misma foto alrededor de cada persona (--x, --y). */
+  .recorte { position:relative; overflow:hidden; width:100%; aspect-ratio:110/140; margin-bottom:6px; border-radius:var(--rFoto); background:var(--niebla) }
+  .recorte img { position:absolute; max-width:none; width:820%; left:50%; top:8.6%; transform:translate(calc(-1*var(--x)),calc(-1*var(--y))) }
+  .pareja .recorte { aspect-ratio:350/215 }
+  .pareja .recorte img { width:373%; top:5.6% }
+  .grupo { display:none }
+  @media(max-width:359px){ ul { column-gap:6px } li { font-size:12px } strong { font-size:14px } }
+  @media(min-width:768px){
+    section { padding-block:clamp(56px,5.5vw,79px) }
+    h2 { font-size:clamp(48px,4.6vw,65px) }
+    /* La pareja ocupa dos de cuatro columnas; "dense" completa la primera fila. */
+    ul { grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-flow:dense }
+    .pareja { grid-column:span 2 }
+    .pareja .recorte { aspect-ratio:1.61 }
+  }
+  /* Con espacio suficiente, los nombres van sobre la foto de grupo. */
+  @media(min-width:1024px){
+    section { padding-bottom:0 }
+    ul { display:block; position:relative; height:8.2em; margin-top:clamp(36px,4vw,59px); font-size:clamp(13px,1.05vw,15px) }
+    li { position:absolute; left:var(--x); translate:-50%; width:max-content; font-size:inherit }
+    strong { font-size:clamp(14px,1.25vw,18px) }
+    .pareja span { max-width:8em }
+    .recorte { display:none }
+    .grupo { display:block; width:100% }
+  }
+  @media(min-width:1200px){ ul { height:8.95em } .pareja span { max-width:none } }
+</style>

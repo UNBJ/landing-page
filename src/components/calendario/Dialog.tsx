@@ -1,24 +1,49 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Icon } from '../ui/Icons'
 import { categories, count, filterEvents, keys, type EventItem, type Filters } from './calendar-utils'
 
 type Group = keyof Filters
+
+// Devuelve el foco sin marcarlo si el diálogo se abrió con ratón o tacto. Al usar el teclado, el contorno vuelve.
+function restoreFocus(el: HTMLElement | null, quiet: boolean) {
+  if (!el) return
+  if (quiet) {
+    const clear = () => {
+      delete el.dataset.quiet
+      el.removeEventListener('blur',clear)
+      document.removeEventListener('keydown',clear)
+    }
+    el.dataset.quiet = ''
+    el.addEventListener('blur',clear)
+    document.addEventListener('keydown',clear)
+  }
+  el.focus()
+}
+
 export function Dialog({ title, close, children, group }: {
   title: string, close: () => void, children: ReactNode, group?: Group
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const pressedOutside = useRef(false)
+  const outside = (e: MouseEvent) => {
+    const r = ref.current!.getBoundingClientRect()
+    return e.target === ref.current && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+  }
   useLayoutEffect(() => {
     const el = ref.current!
     const previous = document.activeElement
+    const quiet = !previous?.matches(':focus-visible') || previous.hasAttribute('data-quiet')
     el.showModal()
     if (group) el.querySelector<HTMLElement>('[name="' + group + '"]')?.focus()
     return () => {
       el.close()
-      if (previous instanceof HTMLElement && previous !== document.body && previous.isConnected) previous.focus()
-      else document.querySelector<HTMLElement>('.cal-switch [aria-pressed=true]')?.focus()
+      if (previous instanceof HTMLElement && previous !== document.body && previous.isConnected) restoreFocus(previous,quiet)
+      else restoreFocus(document.querySelector<HTMLElement>('.cal-switch [aria-pressed=true]'),quiet)
     }
   }, [group])
   return <dialog className="cal-dialog" ref={ref} aria-labelledby="cal-title"
+    onMouseDown={e => { pressedOutside.current = outside(e) }}
+    onClick={e => { if (pressedOutside.current && outside(e)) close() }}
     onCancel={e => { e.preventDefault(); close() }}
     onKeyDown={e => {
       if (e.key !== 'Tab') return
@@ -37,11 +62,12 @@ export function Dialog({ title, close, children, group }: {
   </dialog>
 }
 
-export function FilterForm({ filters, items, apply }: {
-  filters: Filters, items: EventItem[], apply: (value: Filters) => void
+export function FilterForm({ filters, items, next, apply }: {
+  filters: Filters, items: EventItem[], next: boolean, apply: (value: Filters) => void
 }) {
   const [draft,setDraft] = useState<Filters>({cat: filters.cat, mod: filters.mod})
   const {cat,mod} = draft
+  const total = filterEvents(items,draft).length
   return <form onSubmit={e => { e.preventDefault(); apply(draft) }}>
     <fieldset><legend>Categoría</legend>
       {keys.map(key => <label key={key}>
@@ -57,7 +83,7 @@ export function FilterForm({ filters, items, apply }: {
       </select>
     </label>
     <div className="cal-actions">
-      <button className="btn" type="submit"><span aria-live="polite">Ver {count(filterEvents(items,draft).length)}</span><Icon name="arrow-right"/></button>
+      <button className="btn" type="submit"><span aria-live="polite">{next && total ? 'Ver próxima actividad' : 'Ver ' + count(total)}</span><Icon name="arrow-right"/></button>
       <button type="button" onClick={() => setDraft({cat:[]})}>Limpiar</button>
     </div>
   </form>

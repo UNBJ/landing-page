@@ -1,11 +1,12 @@
 ---
 import { Icon } from '../ui/Icons'
 import { Image } from 'astro:assets'
-import type { Institucion } from '../../contracts/portal'
+import type { Convocatoria, Institucion } from '../../contracts/portal'
 import { asset } from '../../lib/portal-assets'
 import UnLatirLogo from '../brand/UnLatirLogo.astro'
-interface Props { institution: Institucion }
+interface Props { institution: Institucion, registro?: Convocatoria }
 const { nombre, cita, referencia } = Astro.props.institution
+const { registro } = Astro.props
 const pictures = ['45.jpg','279m.jpg','34m.jpg','186.jpg','corazon.png','leon-naranja.png']
 ---
 <section class="hero">
@@ -14,7 +15,8 @@ const pictures = ['45.jpg','279m.jpg','34m.jpg','186.jpg','corazon.png','leon-na
     <h1><UnLatirLogo /></h1>
     <blockquote>“{cita.split(/(?<=Padre,|mundo) /).map((part,i) => <>{i > 0 && <> <br/></>}{part}</>)}”</blockquote>
     <cite>{referencia}</cite>
-    <a class="btn" href="#actividades">Ver actividades <Icon name="arrow-down"/></a>
+    <a class="btn" href={registro?.enlace ?? 'https://conajeba2027.com/'} data-registro={!!registro}><span>{registro ? 'Inscribirme a CONAJEBA' : 'Ver CONAJEBA'}</span> <Icon name="arrow-up-right"/></a>
+    <small>26 al 30 de julio de 2027 · Torreón, Coahuila</small>
   </div>
   <div class="collage" aria-hidden="true">
     {pictures.map(async (file,i) => <Image src={await asset(file)} alt="" width={i<4 ? 720 : 240}
@@ -29,8 +31,9 @@ const pictures = ['45.jpg','279m.jpg','34m.jpg','186.jpg','corazon.png','leon-na
   blockquote { font:italic 400 21px/1.17 var(--enfasis),Georgia,serif; letter-spacing:-.32px; max-width:344px; margin:auto; text-wrap:pretty }
   @media(width < 375px),(width >= 1200px){ br { display:none } }
   cite { display:block; font-weight:850; color:var(--naranjaTexto); letter-spacing:2px; margin:14px auto 22px }
-  .btn { width:206px }
-  .collage { container-type:inline-size; pointer-events:none; overflow:clip; position:relative; margin:auto; max-width:540px; aspect-ratio:390/271 }
+  .btn { width:276px }
+  small { display:block; font-size:15px; font-weight:650; line-height:1.3; margin-top:15px }
+  .collage { container-type:inline-size; pointer-events:none; overflow:clip; position:relative; margin:0 auto; max-width:540px; aspect-ratio:390/271 }
   img { position:absolute; transform-origin:0 0; object-fit:cover; height:var(--h); width:var(--w); left:var(--x); top:var(--y); transform:rotate(var(--r)) }
   [data-motion=foto] { outline:var(--border,5px) solid white; box-shadow:0 9px 24px #301A0F23,0 2px 4px #2715091A }
   img:nth-child(1) { --x:-5.64%; --y:19.19%; --w:42.56%; --h:70.11%; --r:-9deg }
@@ -40,12 +43,13 @@ const pictures = ['45.jpg','279m.jpg','34m.jpg','186.jpg','corazon.png','leon-na
   img:nth-child(5) { --x:68.46%; --y:58.3%; --w:13.85%; --h:26.2%; --r:13deg }
   img:nth-child(6) { --x:26.15%; --y:16.6%; --w:14.1%; --h:26.94%; --r:-10deg }
   @media(min-width:768px){
-    .hero { padding:69px 0 55px }
+    .hero { padding:69px 0 49px }
     p { font-size:14px; letter-spacing:2.5px }
     h1 { max-width:min(51vw,500px); margin:28px auto 30px }
     blockquote { font-size:22px; max-width:min(45vw,373px) }
     cite { font-size:13px; margin:17px auto 27px }
-    .collage { position:absolute; inset:0; aspect-ratio:auto; max-width:1600px; --border:8px }
+    small { font-size:16px; margin-top:18px }
+    .collage { position:absolute; inset:0 0 33px; margin:auto; aspect-ratio:auto; max-width:1600px; --border:8px }
     img:nth-child(1) { --x:-6.12%; --y:11.53%; --w:24.1%; --h:42.17% }
     img:nth-child(2) { --x:82.97%; --y:12.36%; --w:24.82%; --h:38.06% }
     img:nth-child(3) { display:block; --x:1.08%; --y:51.89%; --w:23.38%; --h:27.18%; --border:5px }
@@ -54,7 +58,8 @@ const pictures = ['45.jpg','279m.jpg','34m.jpg','186.jpg','corazon.png','leon-na
     img:nth-child(6) { --x:71.58%; --y:70%; --w:8.63%; --h:15.32%; --r:-12deg }
   }
   @media(min-width:1200px){
-    .hero { padding:48px 0 69px }
+    .hero { padding:48px 0 60px }
+    small { font-size:17px }
     h1 { max-width:min(40vw,576.3px); margin-bottom:34px }
     blockquote { font-size:clamp(23px,1.875vw,27px); max-width:min(38.4vw,553px) }
     img:nth-child(1) { --x:-1.11%; --y:8.53%; --w:21.6%; --h:55.24% }

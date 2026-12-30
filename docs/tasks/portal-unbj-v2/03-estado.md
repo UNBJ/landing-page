@@ -73,10 +73,10 @@
 - **Fuentes sustitutas activas:** `DM Sans`, `Newsreader Italic` y `Bodoni Moda` mientras no existan licencias web de Satoshi / Self Modern Italic / Erstoria.
 
 ## Pendientes editoriales antes de publicar (bloquean lanzamiento público, no integración local)
-- Confirmación de cifra `43` federaciones y sellos (`fed-naranja.png`, `fed-tinta.png`, `fed.png`), más directorio oficial, siglas, territorios, logotipos y redes.
+- Directorio oficial (la cifra de 43 federaciones se confirmó el 2026-12-29), siglas, territorios, logotipos y redes.
 - Textos oficiales de presentación, misión y visión, y agenda anual completa 2027.
 - URL productiva de Campus Virtual (la recibida es staging), perfil definitivo de Facebook, enlaces de publicaciones de redes y vigencia/paquetes de CONAJEBA 2027.
-- Portada oficial de Eterno (`eterno.jpg` corresponde al episodio 20) y catálogo confirmado de enero (Oración y Ayuno).
+- Portada oficial de Eterno (`eterno.jpg` corresponde al episodio 20) y arte definitivo de Oración y Ayuno. Los catálogos de ambas campañas ya están cargados.
 - Derechos/licencias de fotografías de Galería UNBJ, fuentes de marca y cartografía (`mexicoHigh.json`).
 
 ## Métricas y aprendizaje

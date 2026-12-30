@@ -3,19 +3,21 @@
 .agenda nav,.cal-heading,.cal-switch,.cal-fields,.cal-month,.cal-chips,.cal-actions,.cal-dialog-title {
   display:flex; align-items:center; gap:10px
 }
-.agenda nav { font-size:14px; color:var(--secundario); gap:16px; margin-bottom:16px }
+.agenda nav { font-size:15px; color:var(--secundario); margin-bottom:16px }
 .agenda nav a { color:var(--acento); font-weight:750; text-decoration:none }
 .agenda :where(button:not(.btn,.field)) { background:none; border:0; padding:0 }
 .agenda h1 { font-size:clamp(2.5rem,12.56vw,3.0625rem); font-weight:900; line-height:1.1; letter-spacing:-.045em }
 .cal-heading { justify-content:space-between; flex-wrap:wrap; gap:20px }
-.cal-switch { width:230px; background:var(--hueso); border-radius:50px; gap:0 }
-.cal-switch button { flex:1; min-height:50px; border-radius:inherit; font-weight:700; gap:10px }
+.cal-reserve { visibility:hidden; min-height:50px }
+.cal-switch { width:100%; background:var(--hueso); border-radius:50px; gap:0 }
+.cal-switch button { flex:1; min-height:50px; border-radius:inherit; font-weight:700; gap:clamp(4px,2vw,10px) }
 .cal-switch [aria-pressed=true] { color:white; background:var(--tinta) }
 .cal-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-block:20px }
 .cal-fields button { justify-content:space-between }
 .cal-fields button:hover { border-color:var(--acento) }
 .cal-month { margin-bottom:16px }
-.cal-month h2 { margin-right:auto; font-size:clamp(1.25rem,6.93vw,1.6875rem); line-height:1.15; letter-spacing:-.035em; font-weight:800 }
+.cal-month h2 { margin-right:auto }
+.cal-month h2,.cal-next h2 { font-size:clamp(1.25rem,6.93vw,1.6875rem); line-height:1.15; letter-spacing:-.035em; font-weight:800 }
 .cal-month h2::first-letter,.cal-detail p span::first-letter { text-transform:uppercase }
 .cal-month button,.cal-dialog-title button,.cal-disc { flex:none; width:44px; height:44px; background:var(--hueso); border-radius:50% }
 .cal-month button:hover,.cal-day:hover,.cal-switch button[aria-pressed=false]:hover { background:var(--naranjaSuave) }
@@ -42,6 +44,7 @@
 }
 .cal-date { grid-row:1/4; color:var(--acento); font-size:12px; text-transform:uppercase; font-weight:750; letter-spacing:.1em }
 .cal-date span { display:block; font-size:clamp(1.2rem,6.7vw,1.75rem); font-weight:400; line-height:1.1; margin-bottom:7px; letter-spacing:-.055em }
+.cal-date[data-range=true] span { font-size:clamp(1rem,5.1vw,1.25rem); white-space:nowrap }
 .cal-rows strong { font-size:17px; line-height:1.2; padding-right:6px }
 .cal-place,.cal-category { grid-column:2; color:var(--secundario); padding-right:6px }
 .cal-place { display:flex; align-items:center; gap:5px }
@@ -50,8 +53,18 @@
 .cal-total,.cal-summary { margin-top:24px; color:var(--secundario); font-size:15px }
 .cal-empty { margin-block:32px; max-width:520px; display:grid; justify-items:start; gap:26px }
 .cal-empty>svg { color:var(--acento) }
-.cal-empty h3 { font-size:26px }
+.cal-empty :is(h2,h3) { font-size:26px; line-height:1.2 }
 .cal-empty p { font-size:18px; color:var(--secundario) }
+.cal-next h2 { margin-block:26px 34px }
+.cal-next article { background:var(--blanco); border-radius:14px; padding:18px; display:grid; gap:24px }
+.cal-next img { width:100%; aspect-ratio:314/190; object-fit:cover; border-radius:9px }
+.cal-next h3 { font-size:clamp(28px,8.7vw,34px); font-weight:900; line-height:1.1; letter-spacing:-.035em; margin-block:16px }
+.cal-kind { font-size:17px; color:var(--secundario) }
+.cal-when { font-size:18px }
+.cal-next-actions { display:grid; gap:12px; margin-top:22px }
+/* Foco devuelto al cerrar un diálogo que no se abrió con el teclado. */
+[data-quiet]:focus-visible { outline:none }
+.cal-rows .action-row[data-quiet]:focus-visible:not(:hover) { background:none }
 html:has(.cal-dialog[open]) { overflow:hidden }
 .cal-dialog {
   --pad:22px; border:none; border-radius:22px 22px 0 0; padding:0 var(--pad) calc(36px + env(safe-area-inset-bottom));
@@ -83,6 +96,8 @@ html:has(.cal-dialog[open]) { overflow:hidden }
 @media(max-width:359px) {
   .cal-rows .action-row { grid-template-columns:64px minmax(0,1fr) 34px }
   .cal-date span { font-size:19px }
+  .cal-switch button { font-size:14px }
+  .cal-switch svg { width:17px }
   .cal-fields { gap:6px }
   .cal-fields button { padding-inline:8px; font-size:14px }
   .cal-month { gap:4px }
@@ -94,9 +109,17 @@ html:has(.cal-dialog[open]) { overflow:hidden }
   .agenda nav { margin-bottom:22px }
   .agenda h1 { font-size:clamp(54px,5vw,70px) }
   .cal-heading { align-items:end }
+  .cal-switch { width:366px }
   .cal-fields { grid-template-columns:204px 200px; gap:16px; margin-block:44px 30px }
   .cal-month { margin-bottom:26px }
-  .cal-month h2 { font-size:clamp(34px,3vw,40px) }
+  .cal-month h2,.cal-next h2 { font-size:clamp(34px,3vw,40px) }
+  .cal-next h2 { margin-block:44px clamp(36px,4vw,58px) }
+  .cal-next article { padding:32px; grid-template-columns:minmax(0,34%) minmax(0,1fr); gap:clamp(28px,4vw,56px); align-items:center }
+  .cal-next article:not(:has(img)) { grid-template-columns:1fr }
+  .cal-next img { aspect-ratio:430/290 }
+  .cal-next h3 { font-size:clamp(36px,3.4vw,48px) }
+  .cal-when { font-size:21px }
+  .cal-next-actions { display:flex; flex-wrap:wrap; margin-top:26px }
   .cal-chips span { display:block; margin-left:auto }
   .cal-weekdays span span { display:inline }
   .cal-weekdays b,.cal-day i,.cal-mobile,.cal-total[data-filtered=true] { display:none }
@@ -119,7 +142,7 @@ html:has(.cal-dialog[open]) { overflow:hidden }
   .cal-rows strong { font-size:clamp(20px,2vw,28px) }
   .cal-date,.cal-category,.cal-disc { grid-row:1/3; align-self:center }
   .cal-date { font-size:14px }
-  .cal-date span { font-size:clamp(32px,3vw,40px) }
+  .cal-date span,.cal-date[data-range=true] span { font-size:clamp(32px,3vw,40px) }
   .cal-category { grid-column:3; color:var(--tinta); font-size:clamp(16px,1.5vw,20px) }
   .cal-disc { grid-column:4; width:48px; height:48px }
   .cal-dialog { --pad:36px; width:565px; margin:auto; border-radius:16px; padding-bottom:54px }
@@ -136,4 +159,8 @@ html:has(.cal-dialog[open]) { overflow:hidden }
   .cal-dialog:has(form) { min-height:757px }
   .cal-dialog:has(.cal-detail img) { min-height:665px }
   .cal-dialog .cal-detail .cal-actions { margin-top:60px }
+}
+@media(min-width:768px) and (max-width:1199px) {
+  .cal-next article { grid-template-columns:minmax(0,40%) minmax(0,1fr) }
+  .cal-next img { aspect-ratio:auto; height:0; min-height:100% }
 }

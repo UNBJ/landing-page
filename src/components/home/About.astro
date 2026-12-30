@@ -4,18 +4,19 @@ import { Icon } from '../ui/Icons'
 import { asset } from '../../lib/portal-assets'
 import type { Institucion } from '../../contracts/portal'
 interface Props { institution: Institucion }
-const { sellos,totalFederaciones:total } = Astro.props.institution
+const { sellos,totalFederaciones:total,mision } = Astro.props.institution
 ---
 <section class="container" id="union">
   <div class="photo">
-    <Image src={await asset('74.jpg')} alt="Jóvenes reunidos en CONAJEBA" widths={[600,1200]} sizes="(max-width:767px) 100vw, 50vw"/>
+    <Image src={await asset('federaciones.jpg')} alt="Jóvenes de las federaciones de la UNBJ reunidos" widths={[600,1190]} sizes="(max-width:767px) 220vw, 120vw"/>
     {sellos && <Image class="stamp" data-motion="federaciones" src={await asset(sellos.naranja)} alt="" width={270}/>}
   </div>
   <div>
     <h2>{total && <span data-motion="federaciones">{total}</span>}
       <span>{total?'federaciones.':'Somos la UNBJ.'} <em class="emphasis">Un solo latir.</em></span>
     </h2>
-    <p>Somos la Unión Nacional Bautista de Jóvenes. Conoce nuestra misión y encuentra la federación de tu estado.</p>
+    <p>{mision ? 'Somos la Unión Nacional Bautista de Jóvenes. Conoce nuestra misión y encuentra la federación de tu estado.'
+      : 'Unión Nacional Bautista de Jóvenes de México. Conoce quiénes somos.'}</p>
     <a class="btn btn--dark" href="/conocenos/">Conoce la UNBJ <Icon name="arrow-right"/></a>
   </div>
 </section>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Portal } from '../../contracts/portal'
+import type { Convocatoria, Portal } from '../../contracts/portal'
+import { vigente } from '../../lib/portal-logic'
 import { Icon } from '../ui/Icons'
 import { channel, sections, socialIcon } from './navigation'
 
@@ -8,16 +9,19 @@ interface Props extends Pick<Portal, 'redes' | 'plataformas'> {
   sello?: string
   leon: string
   path: string
+  registro?: Pick<Convocatoria, 'enlace' | 'vigencia'>
 }
 
-export default function SiteHeaderNav({ redes, plataformas, logo, sello, leon, path }: Props) {
+export default function SiteHeaderNav({ redes, plataformas, logo, sello, leon, path, registro }: Props) {
   const [mobile, setMobile] = useState(false)
   const [expanded, expand] = useState(false)
+  const [abierto, setAbierto] = useState(!!registro)
   const menu = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const whatsapp = channel(redes)
 
+  useEffect(() => setAbierto(!!registro && vigente(registro.vigencia, new Date())), [registro])
   useEffect(() => {
     const wide = matchMedia('(min-width:1200px)')
     function reset() {
@@ -91,7 +95,8 @@ export default function SiteHeaderNav({ redes, plataformas, logo, sello, leon, p
         <img className="menu-lion" src={leon} width="84" height="110" alt=""/>
       </div>
     </dialog>
-    <a href={whatsapp.enlace} aria-label="Canal de WhatsApp" className="btn btn--dark top-channel"><span>WhatsApp</span><Icon name="arrow-up-right"/><Icon name="whatsapp"/></a>
+    {registro && abierto ? <a href={registro.enlace} className="btn top-channel top-registro">Inscribirme<span className="sr-only"> a CONAJEBA 2027</span><Icon name="arrow-up-right"/></a>
+      : <a href={whatsapp.enlace} aria-label="Canal de WhatsApp" className="btn btn--dark top-channel"><span>WhatsApp</span><Icon name="arrow-up-right"/><Icon name="whatsapp"/></a>}
     <button ref={trigger} className="menu-trigger" aria-label="Abrir menú" aria-expanded={mobile} aria-controls="site-menu" onClick={open}><Icon name="menu" size={30}/></button>
     <a href="#secciones" className="touch fallback" aria-label="Menú"><Icon name="menu"/></a>
   </div>

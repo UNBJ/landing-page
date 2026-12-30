@@ -29,9 +29,10 @@ interface Props {
   mapa: string
   inicial?: string
   federaciones: Federacion[]
+  contacto?: string
 }
 
-export default function Directorio({ mapa, inicial = '', federaciones }: Props) {
+export default function Directorio({ mapa, inicial = '', federaciones, contacto }: Props) {
   const [listo, activar] = useState(false)
   const [lista, alternar] = useState(false)
   const [seleccion, elegir] = useState(inicial)
@@ -50,7 +51,13 @@ export default function Directorio({ mapa, inicial = '', federaciones }: Props) 
   const grupos = estados.map(e => ({ ...e, items: filtrarFederaciones(filtradas, '', e.id) }))
     .filter(e => !consulta.trim() || e.items.length || e.id === seleccion)
   const total = resultados.length + (resultados.length === 1 ? ' resultado' : ' resultados')
-  const vacio = <p className="aviso">El directorio de federaciones aún no está publicado.</p>
+  const estado = estados.find(e => e.id === seleccion)?.nombre
+  const vacio = <div className="aviso">
+    <h3>{estado ?? 'Directorio en preparación'}</h3>
+    <p role="status">{estado ? 'Aún no publicamos las federaciones de este estado.' : 'Aún no publicamos las federaciones.'}
+      {contacto && ' Escríbenos por Instagram y dinos en qué estado vives.'}</p>
+    {contacto && <a className="btn btn--dark" href={contacto}>Escribir por Instagram <Icon name="arrow-up-right"/></a>}
+  </div>
   const sinResultados = <div className="aviso">
     <h3>Sin coincidencias</h3>
     <button className="btn" onClick={() => {

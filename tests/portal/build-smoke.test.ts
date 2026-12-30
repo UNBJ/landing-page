@@ -66,9 +66,31 @@ compilado('ningún HTML o XML publicado contiene datos provisionales', () => {
   for (const ruta of readdirSync(archivo('dist/'), { recursive: true })) {
     if (!/\.(html|xml)$/i.test(ruta)) continue
     const contenido = leer('/' + ruta).toLowerCase()
-    for (const fuga of ['campus-unbj-staging', 'taller de liderazgo juvenil', 'saltillo', 'fjbnc', '43 federaciones', 'unbj-page-assets']) {
+    for (const fuga of ['campus-unbj-staging', 'taller de liderazgo juvenil', 'saltillo', 'fjbnc', 'unbj-page-assets']) {
       verificar(!contenido.includes(fuga), `Dato provisional en ${ruta}: ${fuga}`)
     }
+  }
+})
+
+compilado('Conócenos presenta a la directiva y no publica misión ni visión sin confirmar', () => {
+  const cuerpo = cuerpoEstatico(leer('/conocenos/index.html'))
+  for (const texto of ['Sofía Miranda', 'Pastor Mizraim y Karen Baltazar', 'Jonathan Moncada', 'Evangelismo y misiones']) {
+    verificar(cuerpo.includes(texto), `Falta «${texto}» en la directiva`)
+  }
+  verificar(!/>(Misión|Visión)</.test(cuerpo), 'Misión y visión siguen siendo propuestas')
+})
+
+compilado('las campañas listan todos sus devocionales sin JavaScript', () => {
+  for (const [slug, total] of [['eterno-2026', 18], ['oracion-y-ayuno-2026', 20]] as const) {
+    const cuerpo = cuerpoEstatico(leer(`/campanas/${slug}/index.html`))
+    assert.equal(cuerpo.match(/class="fila /g)?.length, total)
+  }
+})
+
+compilado('Calendario muestra la próxima actividad y su registro sin JavaScript', () => {
+  const cuerpo = cuerpoEstatico(leer('/calendario/index.html'))
+  for (const texto of ['Próxima actividad', 'CONAJEBA 2027', '26 al 30 de julio de 2027', 'https://conajeba2027.com/', 'conajeba-2027.ics']) {
+    verificar(cuerpo.includes(texto), `Falta «${texto}» en el calendario`)
   }
 })
 
@@ -76,7 +98,7 @@ compilado('la portada v2 de producción conserva el contenido sin JavaScript', (
   const html = leer('/index.html')
   const cuerpo = cuerpoEstatico(html)
   const texto = cuerpo.replace(/<[^>]+>|&nbsp;/gi, ' ').replace(/\s+/g, ' ')
-  for (const id of ['contenido', 'actividades', 'calendario', 'plataformas', 'galeria', 'comunidad', 'instagram']) {
+  for (const id of ['contenido', 'congreso', 'plataformas', 'galeria', 'union']) {
     verificar(new RegExp(`<[a-z][^>]*\\sid=["']${id}["']`).test(cuerpo), `Falta #${id} sin JS`)
   }
   verificar(/<a\s[^>]*?\bhref=["']https:\/\/(?:www\.)?whatsapp\.com\/channel\/[^"']+["']/.test(cuerpo),
@@ -85,10 +107,17 @@ compilado('la portada v2 de producción conserva el contenido sin JavaScript', (
     verificar(texto.includes(frase), `Falta «${frase}» en la portada`)
   }
 
+  verificar(/43\s+federaciones\./.test(texto) && cuerpo.includes('fed-naranja'), 'Faltan la cifra o el sello de las 43 federaciones')
+
+  for (const id of ['actividades', 'comunidad']) {
+    verificar(!cuerpo.includes(`id="${id}"`), `#${id} ya no va en Inicio: tiene su propia pestaña`)
+  }
+  verificar(/<a\s[^>]*?\bhref=["']https:\/\/conajeba2027\.com\/["']/.test(cuerpo), 'Falta el enlace para inscribirse')
+
   const completo = html.toLowerCase()
   for (const fuga of [
     'campus-unbj-staging.vercel.app', 'Taller de liderazgo juvenil', 'Congreso de jóvenes',
-    'Saltillo', 'FJBNC', '43 federaciones', 'fed-naranja', 'fed-tinta', 'fed.png', 'unbj-page-assets',
+    'Saltillo', 'FJBNC', 'unbj-page-assets',
   ]) {
     verificar(!completo.includes(fuga.toLowerCase()), `Dato provisional en dist/index.html: ${fuga}`)
   }

@@ -3,13 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import SiteHeader from '../components/layout/SiteHeader.astro'
 import SiteFooter from '../components/layout/SiteFooter.astro'
 import Calendar from '../components/calendario/Calendar'
+import { Icon } from '../components/ui/Icons'
 import { getPortalData } from '../lib/portal-data'
-import { optimized } from '../lib/portal-assets'
-import { filtrarActividades } from '../lib/portal-logic'
+import { optimized, screenshots } from '../lib/portal-assets'
+import { filtrarActividades, ordenEditorial } from '../lib/portal-logic'
 import '../components/calendario/calendar.css'
 
-const { institucion, redes, plataformas, actividades } = await getPortalData()
+const { institucion, redes, actividades, convocatorias, ...data } = await getPortalData()
 const now = new Date()
+const plataformas = await screenshots(ordenEditorial(data.plataformas, now))
 const items = await Promise.all(filtrarActividades(actividades, now).map(async a => ({
   ...a, imagen: a.imagen && await optimized(a.imagen, 986),
 })))
@@ -19,9 +21,9 @@ const items = await Promise.all(filtrarActividades(actividades, now).map(async a
   <SiteHeader slot="header" {institucion} {redes} {plataformas} />
   <div class="agenda">
     <div class="container">
-      <nav aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">›</span> Calendario</nav>
-      <Calendar client:load {items} stamp={now.toISOString()} />
+      <nav aria-label="Migas de pan"><a href="/">Inicio</a> <Icon name="chevron-right" size={16}/> <span aria-current="page">Calendario</span></nav>
+      <Calendar client:load {items} avisos={convocatorias} canal={redes.find(r => r.nombre === 'WhatsApp')?.enlace} stamp={now.toISOString()} />
     </div>
   </div>
-  <SiteFooter slot="footer" {institucion} {redes} />
+  <SiteFooter slot="footer" {institucion} {redes} franja={false} />
 </BaseLayout>
